@@ -1,0 +1,32 @@
+/* A whiteboard's field brief (Brief.tsx): one readable column, the page a person takes away. */
+.p-brief-spin{animation:p-brief-spin 900ms linear infinite}
+@keyframes p-brief-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.p-brief-spin{animation:none}}
+
+.p-brief{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:22px;width:100%;max-width:720px;margin-inline:auto;padding:18px 20px 28px;font-size:14.5px;line-height:1.55;color:var(--text);user-select:text}
+.p-brief>*{flex:none}
+.p-brief-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px}
+.p-brief-head h2{margin:0 0 2px;font:600 20px/1.25 var(--sans);letter-spacing:-.01em;text-wrap:balance}
+.p-brief-head .p-result-meta{margin:0}
+.p-brief-tools{display:flex;flex-wrap:wrap;gap:6px}
+.p-brief-tools svg,.p-brief>div .p-btn svg{width:14px;height:14px}
+.p-brief-said{margin:0;font-size:13px}
+.p-brief section{display:flex;flex-direction:column;gap:8px}
+.p-brief h3{margin:0;font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+.p-brief p{margin:0;text-wrap:pretty}
+.p-brief ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.p-brief li{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.p-brief-plain{gap:6px!important}
+.p-brief-plain li{display:list-item;margin-inline-start:18px;list-style:disc}
+.p-brief blockquote{margin:2px 0;padding:2px 0 2px 12px;border-inline-start:2px solid var(--line-strong);color:var(--muted);font-size:13.5px}
+.p-brief blockquote::before{content:"\201C"}
+.p-brief blockquote::after{content:"\201D"}
+.p-brief-src{padding:0;border:0;background:none;font:inherit;font-size:12.5px;text-align:start;color:var(--faint);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;cursor:pointer}
+.p-brief-src:hover{color:var(--text);text-decoration-color:currentColor}
+.p-brief-src[data-plain]{text-decoration:none;cursor:default}
+.p-brief-src[data-plain]:hover{color:var(--faint)}
+.p-brief-ref{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;margin-inline-start:3px;padding:0 4px;border:0;border-radius:8px;background:var(--raise);font:500 10.5px var(--sans);font-variant-numeric:tabular-nums;color:var(--muted);vertical-align:2px;cursor:pointer}
+.p-brief-ref:hover{background:var(--raise-2);color:var(--text)}
+.p-brief-ref[data-plain]{cursor:default}
+.p-brief :is(.p-brief-src,.p-brief-ref):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.p-brief-foot{margin:0;padding-block-start:12px;border-block-start:1px solid var(--line)}

@@ -1,0 +1,184 @@
+{
+ "terminal": "A one-page memo, written cold, with a sourced bull case and bear case. It answers questions A and B for the field as a whole.",
+ "questions": {
+  "A": "Do world models have serious applications?",
+  "B": "Can a frontier-scale company (the next OpenAI or Anthropic) come out of this field?"
+ },
+ "tasks": [
+  {
+   "id": "a1",
+   "title": "What a world model predicts, vs an LLM",
+   "serves": "A",
+   "rule": "Each step, does it predict the next state from the current state and an action? Only picking an action is not a world model.",
+   "kind": "concept",
+   "sources": [
+    "Ha & Schmidhuber (2018)",
+    "Kaplan et al. (2020)",
+    "Hoffmann et al. (Chinchilla, 2022)",
+    "Hafner et al. (DreamerV3, 2023)",
+    "NVIDIA (2025)"
+   ]
+  },
+  {
+   "id": "a2",
+   "title": "Pixel vs latent world models",
+   "serves": "A,B",
+   "rule": "Is the prediction a code, and does an action-picking program read it? Yes to both is latent, decoder or not; any no is pixel.",
+   "kind": "concept",
+   "sources": [
+    "LeCun (27 Jun 2022)",
+    "Bruce et al. (2024)",
+    "Parker-Holder & Fruchter (5 Aug 2025)",
+    "Hafner et al. (DreamerV3, 2023)",
+    "Assran et al. (2025)"
+   ]
+  },
+  {
+   "id": "a3",
+   "title": "What evidence shows: how outputs look vs what the model achieves",
+   "serves": "A,B",
+   "rule": "If the grade judges video or frames the model made (ratings, frame-match scores, decoded codes), it shows looks. Scored answers or actions show achieves.",
+   "kind": "concept",
+   "sources": [
+    "Hafner et al. (DreamerV3, 2023)",
+    "Ha & Schmidhuber (2018)",
+    "Assran et al. (2025)",
+    "NVIDIA (2025)",
+    "Bruce et al. (2024)"
+   ]
+  },
+  {
+   "id": "a4",
+   "title": "The memory window: what the lab's consistency claim covers",
+   "serves": "A,B",
+   "rule": "Was the thing last seen within the model's stated memory window? Inside, the lab's memory claim covers it. Outside, the claim does not cover it.",
+   "kind": "concept",
+   "sources": [
+    "Bruce et al. (2024)",
+    "Parker-Holder & Fruchter (5 Aug 2025)"
+   ]
+  },
+  {
+   "id": "a5",
+   "title": "Shown vs stated limit: what labs admit about their own models",
+   "serves": "A",
+   "rule": "Read the lab's own words. An ability it demonstrates is shown. A weakness it admits, including anything not yet shown, is a stated limit.",
+   "kind": "concept",
+   "sources": [
+    "Parker-Holder & Fruchter (5 Aug 2025)",
+    "Bruce et al. (2024)",
+    "Assran et al. (2025)",
+    "NVIDIA (2025)"
+   ]
+  },
+  {
+   "id": "a6",
+   "title": "Applications the labs name: training and testing robots and agents, media",
+   "serves": "A",
+   "rule": "Does the lab's own paper report a number for how this application performed? Specs like frame rate do not count. If not, named only.",
+   "kind": "concept",
+   "sources": [
+    "NVIDIA (2025)",
+    "Parker-Holder & Fruchter (5 Aug 2025)",
+    "Assran et al. (2025)",
+    "Hafner et al. (DreamerV3, 2023)",
+    "Bruce et al. (2024)"
+   ]
+  },
+  {
+   "id": "a7",
+   "title": "The LLM scaling recipe: data grows with model size, 20 tokens per parameter",
+   "serves": "B",
+   "rule": "Divide tokens by parameters, tokens on top. 20 or more: data kept up; under 20: data-starved. If both grow, use the growth step.",
+   "kind": "concept",
+   "sources": [
+    "Kaplan et al. (2020)",
+    "Hoffmann et al. (Chinchilla, 2022)"
+   ]
+  },
+  {
+   "id": "a8",
+   "title": "The data gap: does the data record the action taken at each frame?",
+   "serves": "B",
+   "rule": "Did the game, controls or robot's log save each move? Then it comes with actions. Video alone, or guessed codes, means no actions.",
+   "kind": "concept",
+   "sources": [
+    "Bruce et al. (2024)",
+    "Assran et al. (2025)",
+    "Ha & Schmidhuber (2018)",
+    "NVIDIA (2025)",
+    "Hafner et al. (DreamerV3, 2023)",
+    "Guss et al. (IJCAI 2019)"
+   ]
+  },
+  {
+   "id": "a9",
+   "title": "Scaling evidence for world models so far: measured trend or single result",
+   "serves": "B",
+   "rule": "Count one design's model sizes on one test. Three or more: measured trend; any direction counts. Under three: single result, until a third size.",
+   "kind": "concept",
+   "sources": [
+    "Bruce et al. (2024)",
+    "Assran et al. (2025)",
+    "NVIDIA (2025)"
+   ]
+  },
+  {
+   "id": "a10",
+   "title": "Kang 2024: scale helps inside the training range, fails outside it",
+   "serves": "bear",
+   "rule": "Is every test value inside the training range? In Kang's 2D toy, scale cut error inside the range. Outside, error stayed high at 456M.",
+   "kind": "concept",
+   "sources": [
+    "Kang et al. (2024)"
+   ]
+  },
+  {
+   "id": "a12",
+   "title": "Who holds the data bottleneck: does the lab's own text count its own action-logged data?",
+   "serves": "B",
+   "rule": "Did the lab's own fleet record the data? Does its text count how much? Any no means not shown. Speeds, years and compute aren't counts.",
+   "kind": "concept",
+   "sources": [
+    "NVIDIA (2025)",
+    "Hafner et al. (DreamerV3, 2023)",
+    "Hu et al. (2023)",
+    "Parker-Holder & Fruchter (5 Aug 2025)",
+    "Assran et al. (2025)",
+    "Alonso et al. (NeurIPS 2024)",
+    "Valevski et al. (ICLR 2025)"
+   ]
+  },
+  {
+   "id": "a13",
+   "title": "Checkable conditions: answers, milestones and recommendations someone can verify",
+   "serves": "memo",
+   "rule": "Can a reader mark it? Fix: commit to yes, no, or a conditional; then cite a result, or give a named measure, number and date.",
+   "kind": "concept",
+   "sources": [
+    "Parker-Holder & Fruchter (5 Aug 2025)",
+    "Assran et al. (2025)",
+    "NVIDIA (2025)",
+    "Bruce et al. (2024)",
+    "Kang et al. (2024)",
+    "Hoffmann et al. (Chinchilla, 2022)"
+   ]
+  },
+  {
+   "id": "a14",
+   "title": "Memo prep: grade memo sections point by point against the rubric",
+   "serves": "memo",
+   "rule": "List only this point's own demands. Check each in the section, whatever its wording. All there: meets the point. Any missing: misses the point.",
+   "kind": "memo-prep",
+   "sources": [
+    "Ha & Schmidhuber (2018)",
+    "Kaplan et al. (2020)",
+    "Hoffmann et al. (Chinchilla, 2022)",
+    "Hafner et al. (DreamerV3, 2023)",
+    "Bruce et al. (2024)",
+    "Parker-Holder & Fruchter (5 Aug 2025)",
+    "Kang et al. (2024)"
+   ]
+  }
+ ]
+}

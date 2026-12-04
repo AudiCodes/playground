@@ -1,0 +1,35 @@
+/* the Personalize page: a Claude Code session in the app's own chat look */
+.pz{flex:1;min-height:0;display:flex;flex-direction:column}
+.pz-head{display:flex;align-items:center;gap:10px;padding:10px 20px;border-block-end:1px solid var(--line)}
+.pz-title{font-size:14px;font-weight:600}
+.pz-sub{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-head .p-btn svg{width:14px;height:14px}
+.pz-thread{flex:1;min-height:0;overflow-y:auto;padding:24px 24px 28px;mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+.pz-turn{display:flex;flex-direction:column;gap:12px;width:min(720px,100%);margin:0 auto 28px}
+.pz-ask{max-width:85%;max-height:240px;overflow-y:auto}
+.pz-tools{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.pz-tools li{display:flex;gap:8px;min-width:0}
+.pz-tool-name{flex:none;color:var(--faint);font-variant-numeric:tabular-nums}
+.pz-tools li .p-trunc{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.6}
+.pz-tools-more{font-size:13px;color:var(--muted)}
+.pz-tools-more summary{cursor:pointer;width:fit-content;border-radius:6px}
+.pz-tools-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pz-tools-more .pz-tools{margin-block-start:4px}
+.pz-working{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--muted)}
+.pz-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pz-pulse 1.2s ease-in-out infinite}
+@keyframes pz-pulse{50%{opacity:.3}}
+/* the message box sits on the thread's own column, edge to edge with it */
+.pz-foot{padding:4px 24px 20px}
+.pz-foot>*{width:min(720px,100%);margin-inline:auto}
+.pz-turn:last-child{margin-block-end:8px}
+.pz-rec{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--muted);font:13px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out}
+.pz-rec svg{width:16px;height:16px}
+.pz-rec:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pz-rec:disabled{cursor:default;color:var(--faint)}
+.pz-rec[data-phase=on]{background:var(--raise-2);color:var(--text)}
+.pz-rec-dot{width:8px;height:8px;border-radius:50%;background:var(--danger,#e5484d);animation:pz-pulse 1.2s ease-in-out infinite}
+@media (hover:hover){.pz-rec:not(:disabled):hover{background:var(--raise-2);color:var(--text)}}
+.pz-stop{background:var(--raise-2);color:var(--text)}
+.pz-note{margin:0 0 8px;text-align:center}
+.pz-hero .pz-note{margin:0}
+@media (prefers-reduced-motion:reduce){.pz-dot,.pz-rec-dot{animation:none}}

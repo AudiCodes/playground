@@ -1,0 +1,25 @@
+{
+ "id": "a1", "title": "Does the water boil?", "serves": "A", "kind": "concept", "sources": ["usgs"],
+ "classes": ["boils", "does not boil"],
+ "rule": "Ask whether the water reached 100 degrees at sea level. If it did, it boils. If not, it does not boil.",
+ "terms": {},
+ "pairs": [{"subject": "a pot of water on a stove at sea level", "differs_in": "the water temperature",
+   "a": {"case": "The water reaches 100 degrees and big bubbles rise.", "verdict": "boils", "source": "usgs", "locator": "boiling point at sea level"},
+   "b": {"case": "The water reaches 80 degrees and stays still.", "verdict": "does not boil", "source": "usgs", "locator": "boiling point at sea level"}}],
+ "questions": [{"q": "A kettle at the beach heats water to 100 degrees. Does it boil, and why?",
+   "rule": "Compare the temperature with 100 degrees at sea level.",
+   "must_include": ["boils", "reached 100 degrees"], "taught_by": ["rule"],
+   "variants": [{"q": "A camp stove at the coast heats soup water to 70 degrees. Does it boil, and why?", "must_include": ["does not boil", "not reached 100 degrees"], "taught_by": ["rule"]}]}],
+ "practice": [
+  {"q": "A harbor cafe heats milk water to 100 degrees.", "answer": "boils", "taught_by": ["rule"], "source": "usgs", "must_include": ["boils"]},
+  {"q": "A seaside bath sits at 40 degrees.", "answer": "does not boil", "taught_by": ["rule"], "source": "usgs", "must_include": ["does not boil"]},
+  {"q": "A dock kitchen pot shows 100 degrees on its thermometer.", "answer": "boils", "taught_by": ["rule"], "source": "usgs", "must_include": ["boils"]},
+  {"q": "A beach shack kettle stops at 95 degrees.", "answer": "does not boil", "taught_by": ["rule"], "source": "usgs", "must_include": ["does not boil"]},
+  {"q": "A ferry galley pot reaches 100 degrees.", "answer": "boils", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "A pier fountain runs at 20 degrees.", "answer": "does not boil", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "A lighthouse stove brings a pan to 100 degrees.", "answer": "boils", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "A coastal school sink fills at 60 degrees.", "answer": "does not boil", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "A sea level lab flask is held at 100 degrees.", "answer": "boils", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "A marina hot tub holds 38 degrees.", "answer": "does not boil", "taught_by": ["rule"], "source": "usgs"}
+ ]
+}

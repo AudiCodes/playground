@@ -1,0 +1,90 @@
+diff --git a/node_modules/ari-plot/dist/scene/annotate.js b/node_modules/ari-plot/dist/scene/annotate.js
+index 3e0a492..dea344b 100644
+--- a/node_modules/ari-plot/dist/scene/annotate.js
++++ b/node_modules/ari-plot/dist/scene/annotate.js
+@@ -1,10 +1,15 @@
+ import { Vector3 } from 'three';
+ import { onScreen } from './frame';
+ const placements = {
+-    beside: { dx: 8, dy: -6, alignX: 0, alignY: 1 },
+-    center: { dx: 0, dy: 0, alignX: 0.5, alignY: 0.5 },
++    beside: [
++        { dx: 8, dy: -6, alignX: 0, alignY: 1 },
++        { dx: -8, dy: -6, alignX: 1, alignY: 1 },
++        { dx: 8, dy: 6, alignX: 0, alignY: 0 },
++        { dx: -8, dy: 6, alignX: 1, alignY: 0 },
++    ],
++    center: [{ dx: 0, dy: 0, alignX: 0.5, alignY: 0.5 }],
+ };
+-const fractions = [0.8, 0.6, 0.4, 0.95];
++const fractions = [0.8, 0.6, 0.4, 0.95, ...Array.from({ length: 19 }, (_, i) => (i + 1) / 20)];
+ const curveOffset = 10;
+ const inset = 12;
+ const scratch = new Vector3();
+@@ -12,8 +17,8 @@ export function annotate(frame, point, text, color, placement) {
+     const screen = frame.toScreen(point, scratch);
+     if (!onScreen(screen, frame))
+         return;
+-    const { dx, dy, alignX, alignY } = placements[placement];
+-    frame.labels.add({ text, color, x: screen.x + dx, y: screen.y + dy, alignX, alignY });
++    const candidates = placements[placement].map(({ dx, dy, alignX, alignY }) => ({ text, color, x: screen.x + dx, y: screen.y + dy, alignX, alignY }));
++    frame.labels.add(frame.labels.best(candidates, frame.width, frame.height));
+ }
+ export function segmentSamples(frame, positions, origin) {
+     const samples = [];
+@@ -42,5 +47,5 @@ export function labelAlong(frame, samples, text, color) {
+             ? { text, color, x, y: y - curveOffset, alignX: 0.5, alignY: 1 }
+             : { text, color, x: x + curveOffset, y, alignX: 0, alignY: 0.5 };
+     });
+-    frame.labels.add(candidates.find(candidate => frame.labels.fits(candidate, frame.width, frame.height)) ?? candidates[0]);
++    frame.labels.add(frame.labels.best(candidates, frame.width, frame.height));
+ }
+diff --git a/node_modules/ari-plot/dist/scene/labels.js b/node_modules/ari-plot/dist/scene/labels.js
+index bac29c9..d371197 100644
+--- a/node_modules/ari-plot/dist/scene/labels.js
++++ b/node_modules/ari-plot/dist/scene/labels.js
+@@ -31,11 +31,16 @@ export class LabelLayer {
+     reserve(rect) {
+         this.reserved.push(rect);
+     }
+-    fits(label, width, height) {
++    fits(label, width, height, others = [...this.reserved, ...this.placed.map(placed => this.bounds(placed))]) {
+         const rect = this.bounds(label);
+         if (rect.left < 0 || rect.top < 0 || rect.right > width || rect.bottom > height)
+             return false;
+-        return ![...this.reserved, ...this.placed.map(placed => this.bounds(placed))].some(other => overlaps(rect, other));
++        return !others.some(other => overlaps(rect, other));
++    }
++    best(candidates, width, height) {
++        return candidates.find(candidate => this.fits(candidate, width, height))
++            ?? candidates.find(candidate => this.fits(candidate, width, height, this.placed.map(placed => this.bounds(placed))))
++            ?? candidates[0];
+     }
+     commit() {
+         const round = (value) => Math.round(value * this.pixelRatio) / this.pixelRatio;
+diff --git a/node_modules/ari-plot/dist/scene/stage2d.js b/node_modules/ari-plot/dist/scene/stage2d.js
+index a1711a0..cbb8eef 100644
+--- a/node_modules/ari-plot/dist/scene/stage2d.js
++++ b/node_modules/ari-plot/dist/scene/stage2d.js
+@@ -66,6 +66,8 @@ export class Stage2D {
+     }
+     homeState() {
+         const { x, y } = this.home.ranges;
++        if (x && y && x[1] > x[0] && y[1] > y[0])
++            return { centerX: (x[0] + x[1]) / 2, centerY: (y[0] + y[1]) / 2, scaleX: this.view.width / (x[1] - x[0]), scaleY: this.view.height / (y[1] - y[0]) };
+         if (x || y)
+             return this.view.fit(x ?? [0, 0], y ?? [0, 0]);
+         let minX = defaultRange[0], maxX = defaultRange[1], minY = 0, maxY = 0;
+diff --git a/node_modules/ari-plot/dist/ui/stage.js b/node_modules/ari-plot/dist/ui/stage.js
+index 842f356..6669acc 100644
+--- a/node_modules/ari-plot/dist/ui/stage.js
++++ b/node_modules/ari-plot/dist/ui/stage.js
+@@ -16,7 +16,7 @@ export class Stage {
+     constructor(root, onHover) {
+         this.onHover = onHover;
+         this.element.append(this.host);
+-        this.observer = new IntersectionObserver(([entry]) => this.observe(entry.isIntersecting), { rootMargin: '200px' });
++        this.observer = new IntersectionObserver(entries => this.observe(entries[entries.length - 1].isIntersecting), { rootMargin: '200px' }); // several updates can arrive at once: the newest is the truth
+         this.observer.observe(root);
+     }
+     theme() {

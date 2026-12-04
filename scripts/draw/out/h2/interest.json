@@ -1,0 +1,247 @@
+{
+  "ms": 10421,
+  "points": [
+    {
+      "draw": {
+        "example": {
+          "form": "steps",
+          "steps": [
+            {
+              "label": "Start",
+              "text": "$1,000",
+              "value": 1000
+            },
+            {
+              "label": "After year 1",
+              "text": "$1,100",
+              "value": 1100
+            },
+            {
+              "label": "After year 2",
+              "text": "$1,200",
+              "value": 1200
+            },
+            {
+              "label": "After year 3",
+              "text": "$1,300",
+              "value": 1300
+            }
+          ]
+        }
+      },
+      "example": {
+        "setup": "You put $1,000 in an account paying 10% simple interest. How much do you have after 3 years?",
+        "steps": [
+          "Each year the interest is 10% of the original $1,000, which is $100.",
+          "Over 3 years, the interest adds up to 3 × $100 = $300.",
+          "Total: $1,000 + $300 = $1,300."
+        ]
+      },
+      "from": {
+        "kind": "chat",
+        "label": "the chat"
+      },
+      "intro": [
+        "Interest is what a bank pays you for leaving money with it, written as a percentage of the money each year. With simple interest, the percentage is paid only on your original deposit, so you earn the same amount every year. This is the baseline to compare compounding against."
+      ],
+      "passage": "Interest is what a bank pays you for leaving money with it, written as a percentage of the money each year. With simple interest the bank pays that percentage on the money you first put in, and nothing else. Put in $1,000 at 10% simple interest and you get $100 every year, so after 3 years you have $1,300.",
+      "quote": "With simple interest the bank pays that percentage on the money you first put in, and nothing else.",
+      "title": "Simple interest pays only on the money you first put in"
+    },
+    {
+      "draw": {
+        "example": {
+          "form": "steps",
+          "steps": [
+            {
+              "label": "Start",
+              "text": "$1,000",
+              "value": 1000
+            },
+            {
+              "label": "After year 1",
+              "text": "$1,100",
+              "value": 1100
+            },
+            {
+              "label": "After year 2",
+              "text": "$1,210",
+              "value": 1210
+            },
+            {
+              "label": "After year 3",
+              "text": "$1,331",
+              "value": 1331
+            }
+          ]
+        },
+        "intro": {
+          "after": {
+            "label": "Compound, year 3",
+            "text": "$1,331",
+            "value": 1331
+          },
+          "before": {
+            "label": "Simple, year 3",
+            "text": "$1,300",
+            "value": 1300
+          },
+          "by": "interest earning interest",
+          "form": "change"
+        }
+      },
+      "example": {
+        "setup": "You put $1,000 in an account paying 10% compounded once a year. What do you have after each of 3 years?",
+        "steps": [
+          "Year 1: 10% of $1,000 is $100, so you have $1,100.",
+          "Year 2: 10% of $1,100 is $110, so you have $1,210.",
+          "Year 3: 10% of $1,210 is $121, so you have $1,331."
+        ]
+      },
+      "from": {
+        "kind": "chat",
+        "label": "the chat"
+      },
+      "intro": [
+        "Compound interest pays the percentage on everything in the account, including interest already paid. So the interest from year one starts earning interest in year two. This means each year's interest is larger than the one before."
+      ],
+      "passage": "Compound interest pays the percentage on everything in the account, including the interest already paid. The interest from year one starts earning interest in year two. Put in $1,000 at 10% compounded once a year: after year one you have $1,100, after year two $1,210, and after year three $1,331.",
+      "quote": "Compound interest pays the percentage on everything in the account, including the interest already paid.",
+      "title": "Compound interest also earns interest on past interest"
+    },
+    {
+      "draw": {
+        "example": {
+          "bars": [
+            {
+              "label": "Simple, 10 years",
+              "text": "$2,000",
+              "value": 2000
+            },
+            {
+              "label": "Compound, 10 years",
+              "text": "$2,594",
+              "value": 2594
+            },
+            {
+              "label": "Simple, 30 years",
+              "text": "$4,000",
+              "value": 4000
+            },
+            {
+              "label": "Compound, 30 years",
+              "text": "$17,449",
+              "value": 17449
+            }
+          ],
+          "form": "bars",
+          "unit": "dollars"
+        },
+        "intro": {
+          "curves": [
+            {
+              "label": "Simple",
+              "points": [
+                [
+                  0,
+                  1000
+                ],
+                [
+                  10,
+                  2000
+                ],
+                [
+                  30,
+                  4000
+                ]
+              ]
+            },
+            {
+              "label": "Compound",
+              "points": [
+                [
+                  0,
+                  1000
+                ],
+                [
+                  10,
+                  2594
+                ],
+                [
+                  30,
+                  17449
+                ]
+              ]
+            }
+          ],
+          "form": "curve",
+          "x": "Years",
+          "y": "Dollars"
+        }
+      },
+      "example": {
+        "setup": "You invest $1,000 at 10% for 30 years. Compare simple and compound interest at 10 and 30 years.",
+        "steps": [
+          "At 10 years, simple gives $2,000 and compound gives about $2,594.",
+          "At 30 years, simple gives $4,000 and compound gives about $17,449.",
+          "The gap grows from about $594 to about $13,449."
+        ]
+      },
+      "from": {
+        "kind": "chat",
+        "label": "the chat"
+      },
+      "intro": [
+        "The difference looks small at first and then grows. Simple interest grows in a straight line, adding the same amount each year. Compound interest grows by the same factor each year, so its curve bends upward. Over long times, the gap becomes huge."
+      ],
+      "passage": "The difference looks small at first and then grows. After 10 years, simple interest gives $2,000, while compound interest gives about $2,594. After 30 years, simple interest gives $4,000, while compound interest gives about $17,449. Simple interest grows in a straight line. Compound interest grows by the same factor each year, so its curve bends upward.",
+      "quote": "Simple interest grows in a straight line. Compound interest grows by the same factor each year, so its curve bends upward.",
+      "title": "The gap between compound and simple interest keeps widening"
+    },
+    {
+      "draw": {
+        "example": {
+          "bars": [
+            {
+              "label": "At 10%",
+              "text": "7.2 years",
+              "value": 7.2
+            },
+            {
+              "label": "At 6%",
+              "text": "12 years",
+              "value": 12
+            },
+            {
+              "label": "At 3%",
+              "text": "24 years",
+              "value": 24
+            }
+          ],
+          "form": "bars",
+          "unit": "years to double"
+        }
+      },
+      "example": {
+        "setup": "Estimate the doubling time of money at 6% a year, and then at 3% a year.",
+        "steps": [
+          "At 6%: 72 ÷ 6 = 12, so about 12 years.",
+          "At 3%: 72 ÷ 3 = 24, so about 24 years.",
+          "Half the rate means double the waiting time."
+        ]
+      },
+      "from": {
+        "kind": "chat",
+        "label": "the chat"
+      },
+      "intro": [
+        "The rule of 72 is a quick way to see how fast compounding works. Divide 72 by the yearly rate in percent, and you get roughly the number of years for the money to double. A higher rate means a shorter doubling time."
+      ],
+      "passage": "A quick way to see how fast compounding works is the rule of 72. Divide 72 by the yearly rate in percent, and you get roughly the number of years it takes for the money to double. At 10% the money doubles in about 7.2 years. At 6% it takes about 12 years, and at 3% about 24 years.",
+      "quote": "Divide 72 by the yearly rate in percent, and you get roughly the number of years it takes for the money to double.",
+      "title": "The rule of 72 estimates how long money takes to double"
+    }
+  ],
+  "problems": [],
+  "title": "How Compound Interest Grows Money"
+}

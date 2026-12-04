@@ -1,0 +1,257 @@
+.desk-root {
+  height: 100dvh;
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+}
+
+.desk-split {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+.desk-stack {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.desk-stack > .desk-doc {
+  flex: none;
+  height: 55%;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.desk-stack > .desk-chat {
+  flex: 1;
+  min-height: 0;
+}
+
+.desk-doc,
+.desk-chat {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.desk-bar {
+  flex: none;
+  padding: var(--spacing-3) var(--spacing-6);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.desk-viewer {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.desk-sel {
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 100;
+  box-shadow: var(--shadow-med);
+  border-radius: var(--radius-element);
+}
+
+.desk-quote {
+  margin: 0;
+  padding-inline-start: var(--spacing-3);
+  border-inline-start: 2px solid var(--color-border-emphasized);
+  color: var(--color-text-secondary);
+}
+
+.desk-attached {
+  padding: var(--spacing-2) var(--spacing-3);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-low);
+}
+
+.desk-plot {
+  width: 100%;
+  margin-block: var(--spacing-2);
+  isolation: isolate;
+}
+
+.desk-where,
+.desk-time,
+.desk-pick {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: start;
+  cursor: pointer;
+}
+
+.desk-where {
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-emphasized);
+  text-underline-offset: 3px;
+}
+
+.desk-where:disabled {
+  cursor: default;
+  text-decoration: none;
+}
+
+.desk-time {
+  align-self: start;
+}
+
+.desk-pick {
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  transition-property: background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.desk-pick:hover:not(:disabled) {
+  background: var(--color-overlay-hover);
+  border-color: var(--color-border-emphasized);
+}
+
+.desk-pick:active:not(:disabled) {
+  background: var(--color-overlay-pressed);
+}
+
+.desk-pick:disabled {
+  cursor: progress;
+  color: var(--color-text-disabled);
+}
+
+.desk-where:focus-visible,
+.desk-time:focus-visible,
+.desk-pick:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.desk-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius-element);
+}
+
+.desk-plot-big .plot-root [aria-label="Expand"] {
+  display: none;
+}
+
+.desk-plot-pending {
+  height: 300px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-container);
+}
+
+.desk-pdf-controls {
+  position: absolute;
+  inset-block-end: var(--spacing-3);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-med);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.desk-page-field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+}
+
+.desk-page-field input {
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  text-align: center;
+  min-width: 2.5em;
+  padding: 2px var(--spacing-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: var(--color-background-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-pdf-sep {
+  width: 1px;
+  align-self: stretch;
+  margin-inline: var(--spacing-1);
+  background: var(--color-border);
+}
+
+.desk-zoom {
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  background: none;
+  border: 0;
+  min-width: 3.5em;
+  min-height: 32px;
+  border-radius: var(--radius-element);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-page-field input:focus-visible,
+.desk-zoom:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.desk-plot-thumb {
+  display: block;
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: white;
+}
+
+.desk-asked-plot {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+}
+
+.desk-problem {
+  padding: var(--spacing-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
+}
+
+.desk-hint {
+  padding-inline-start: var(--spacing-3);
+  border-inline-start: 2px solid var(--color-border-emphasized);
+}
+
+.desk-chat .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}

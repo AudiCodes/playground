@@ -1,0 +1,23 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+video	1 intro	0	0	0	2	2	2	6	No drawing
+video	1 example	1	1	0	1	2	2	7	invented tall bar vs sliver; 14 nm and 500 not drawn; arrow touches label
+video	2 intro	0	0	0	2	2	2	6	No drawing
+video	2 example	0	1	2	2	2	2	9	circled sentences with arrows restate text
+video	3 intro	0	0	0	2	2	2	6	No drawing
+video	3 example	2	2	1	2	2	2	11	1 vs 16 bars to scale; million not drawn
+video	4 intro	0	0	0	2	2	2	6	No drawing
+video	4 example	2	2	2	2	2	2	12	1,000,000 vs 1,000 bars to scale
+idea	1 intro	0	0	0	2	2	2	6	No drawing
+idea	1 example	0	1	0	2	2	2	7	table of 1,0,1 in two equal columns; numbers as words
+idea	2 intro	0	0	0	2	2	2	6	No drawing
+idea	2 example	0	1	2	2	2	2	9	gate table of words restating text
+idea	3 intro	0	0	0	2	2	2	6	No drawing
+idea	3 example	0	1	2	2	2	2	9	four circled sentences with arrows restate text
+interest	1 intro	0	0	0	2	2	2	6	No drawing
+interest	1 example	2	2	2	2	2	2	12	four bars 1,000 to 1,300 scaled from zero
+interest	2 intro	1	2	2	2	2	2	11	1,300 vs 1,331 bars; the 31 difference barely visible
+interest	2 example	2	2	2	2	2	2	12	four bars 1,000 to 1,331 scaled
+interest	3 intro	2	1	2	2	1	2	10	line chart; compound is kinked not curved; axis labels small
+interest	3 example	2	2	2	2	2	2	12	four bars 2,000 to 17,449 to scale
+interest	4 intro	0	0	0	2	2	2	6	No drawing
+interest	4 example	2	2	2	2	2	2	12	7.2, 12, 24 year bars proportional

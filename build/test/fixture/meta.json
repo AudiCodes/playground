@@ -1,0 +1,16 @@
+{
+ "id": "boiling",
+ "title": "When water boils",
+ "fallback": "Ask what temperature the water reached, then compare it with 100 degrees.",
+ "order": ["a1", "a2"],
+ "terminal_test": {
+  "text": "Write a one-page explainer on why a pot of pasta water at the beach boils.",
+  "scope": "field",
+  "company": null,
+  "questions": {"A": "Does the pasta water boil?", "B": "What decides it?"},
+  "template": "Answer / reason / what would change it",
+  "rubric": [{"point": "gives the verdict for the pot", "weight": 50}, {"point": "names the temperature and compares it with 100 degrees", "weight": 50}],
+  "draft": {"text": "Write a one-page explainer on why a kettle of tea water at the coast boils.", "questions": {"A": "Does the tea water boil?", "B": "What decides it?"}}
+ },
+ "sources": {"usgs": {"cite": "USGS Water Science School, Boiling point of water", "url": "https://www.usgs.gov/special-topics/water-science-school/science/boiling-point-water", "kind": "original", "verified": true}}
+}

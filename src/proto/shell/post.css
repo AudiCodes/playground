@@ -1,0 +1,9 @@
+/* A post on X handed in as a source (PostPanel.tsx): its words, read like a page */
+.p-post{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:12px;width:100%;max-width:640px;margin-inline:auto;padding:20px;font-size:14.5px;line-height:1.55;color:var(--text);user-select:text}
+.p-pane .p-post-head{height:auto;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13.5px;color:var(--faint)}
+.p-post-head strong{font-weight:600;color:var(--text)}
+.p-post-text{margin:0;font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.p-post-foot{display:flex;flex-direction:column;gap:6px;padding-block-start:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+.p-post-out{display:inline-flex;align-items:center;gap:5px;width:fit-content;color:var(--text);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.p-post-out:hover{text-decoration-color:currentColor}
+.p-post-out svg{width:14px;height:14px}

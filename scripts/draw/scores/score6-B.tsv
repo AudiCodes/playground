@@ -1,0 +1,21 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+video	1 intro	2	2	2	2	2	2	12	0-7000 nm line; A card axis labels tiny and dim, B brighter
+video	1 example	2	2	2	2	2	2	12	1 vs 500 unit bars to scale, readable
+video	2 intro	1	1	2	2	2	2	10	Bit vs qubit grid; superposition only hinted by filled cells
+video	2 example	0	1	2	2	2	2	9	Three labelled steps with arrows; restates sentences
+video	3 intro	2	2	2	2	2	2	12	1 vs 16 dots; A card numbers 1 and 16 dim gray, B bright
+video	3 example	2	2	1	2	2	2	11	1 vs 16 bars to scale; twenty qubits million not drawn
+video	4 intro	0	0	0	2	2	2	6	No drawing
+video	4 example	2	2	2	2	2	2	12	1,000,000 vs 1,000 bars, sliver shows the gap
+idea	1 intro	1	1	2	2	2	2	10	Only the bit drawn as two cells; qubit side absent
+idea	1 example	1	2	2	2	2	2	11	Two equal bars of 2; equal lengths carry little
+idea	2 intro	1	1	2	2	2	2	10	Two filled cells for qubit; no contrast with bit shown
+idea	2 example	0	1	2	2	2	2	9	Gate table repeats the step sentences
+interest	1 intro	2	2	2	2	2	2	12	Before/after bars; A interest label tiny in card, B larger
+interest	1 example	2	2	2	2	2	2	12	Four bars 1000 to 1300 to scale
+interest	2 intro	2	2	2	2	2	2	12	Interest bars 100,110,121 growing to scale
+interest	2 example	2	2	2	2	2	2	12	Four balance bars to scale with values
+interest	3 intro	2	2	1	2	2	2	11	Line chart; only axis ends numbered; A gray axis text dim in card
+interest	3 example	2	2	2	2	2	2	12	4,000 vs 17,449 bars to scale
+interest	4 intro	2	2	2	2	2	2	12	Doubling-time bars 7.2, 12, 24 to scale
+interest	4 example	2	2	2	2	2	2	12	12 vs 24 year bars to scale

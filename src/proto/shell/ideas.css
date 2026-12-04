@@ -1,0 +1,93 @@
+/* What a map teaches (IdeaParts.tsx): three marks in one hue, where the shape carries the meaning. Not yet: an empty
+   ring in the muted text colour. Once: the accent ring, half filled. Holding: the accent, full. Due: Holding with a gap
+   cut at the top. All of them read in greyscale. */
+.i-mark{position:relative;flex:none;display:inline-block;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid color-mix(in oklab,var(--muted) 85%,transparent)}
+.i-mark[data-mark=once]{border-color:var(--accent);background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+.i-mark[data-mark=holding]{border-color:var(--accent);background:var(--accent)}
+.i-mark[data-due]{-webkit-mask:conic-gradient(from -20deg,transparent 40deg,#000 0);mask:conic-gradient(from -20deg,transparent 40deg,#000 0)}
+
+.i-learn{display:flex;flex-direction:column;gap:2px;margin-block-start:4px;max-width:65ch}
+.i-learn-head{display:flex;align-items:baseline;gap:4px;min-height:22px}
+.i-learn-less{margin-inline-start:auto;padding:0 4px;border:0;background:none;color:var(--faint);font:inherit;font-size:12.5px;cursor:pointer;border-radius:4px}
+.i-learn-less:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (hover:hover){.i-learn-less:hover{color:var(--text)}}
+.i-learn-line{display:flex;align-items:baseline;width:fit-content;max-width:65ch;margin-inline:-6px;padding:2px 6px;border:0;border-radius:var(--r-sm,6px);background:none;color:var(--muted);font:inherit;font-size:var(--m-why,14px);line-height:1.5;text-align:start;cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out}
+.i-learn-line .p-map-why{flex:none;white-space:nowrap}
+.i-learn-line svg{flex:none;align-self:center;width:13px;height:13px;margin-inline-start:6px;color:var(--faint)}
+.i-learn-line:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (hover:hover){.i-learn-line:hover{background:var(--raise);color:var(--text)}}
+
+.i-idea{display:flex;flex-direction:column;gap:1px}
+.i-idea+.i-idea{margin-block-start:8px}
+.i-idea-name{display:flex;align-items:center;gap:8px;margin:0;font:500 var(--m-why,14px)/1.45 var(--sans);color:var(--muted)}
+.i-idea-count{font-size:12.5px;font-weight:400;color:var(--faint);font-variant-numeric:tabular-nums}
+.i-idea-gist{margin:0;font-size:var(--m-why,14px);line-height:1.45;color:var(--muted);max-width:65ch;text-wrap:pretty}
+.i-things{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.i-thing{display:flex;align-items:baseline;gap:9px;padding-block:2px;font-size:var(--m-why,14px);line-height:1.45;color:var(--text)}
+.i-thing .i-mark{translate:0 1px}
+.i-thing[data-mark=not] .i-thing-text{color:var(--muted)}
+.i-thing-text{min-width:0;text-wrap:pretty;overflow-wrap:anywhere}
+.i-thing-side{margin-inline-start:auto;padding-inline-start:12px;flex:none;font-size:12px;color:var(--faint);white-space:nowrap}
+.p-map-line[data-state=done]>.p-map-row .i-idea-name{color:var(--faint)}
+
+/* the lesson button: quiet text, always there; on a map that offers a lot it reads as the way in */
+.i-lesson{position:relative;flex:none;padding:1px 7px;border:1px solid transparent;border-radius:999px;background:none;color:var(--faint);font:500 12px var(--sans);cursor:pointer;transition:color 150ms ease-out,background-color 150ms ease-out,border-color 150ms ease-out}
+.i-lesson::before{content:"";position:absolute;inset:-6px -2px}
+.i-lesson:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (hover:hover){.i-lesson:hover{color:var(--text);border-color:var(--line-strong)}}
+.i-lesson[data-lead]{color:var(--accent);border-color:color-mix(in oklab,var(--accent) 45%,transparent)}
+@media (hover:hover){.i-lesson[data-lead]:hover{color:var(--on-accent,#fff);background:var(--accent);border-color:var(--accent)}}
+.i-lesson:active{scale:.97}
+.i-idea-name .i-lesson{margin-inline-start:auto}
+/* on the map the line carries the one Lesson in view; an idea's own shows on hover or focus (always on the Ideas tab) */
+@media (hover:hover){.p-map-line .i-idea .i-lesson{opacity:0;transition:opacity 150ms ease-out}.p-map-line .i-idea:hover .i-lesson,.p-map-line .i-idea:focus-within .i-lesson{opacity:1}}
+
+/* the two tabs under the map's title */
+.i-tabs{display:flex;align-items:center;gap:18px;margin-block-start:10px;border-bottom:1px solid var(--line)}
+.i-tabs [role=tab]{min-height:32px;padding:0;border:0;border-bottom:2px solid transparent;margin-block-end:-1px;background:none;color:var(--muted);font:500 14px var(--sans);cursor:pointer;transition:color 150ms ease-out}
+.i-tabs [role=tab][aria-selected=true]{color:var(--text);border-bottom-color:var(--text)}
+.i-tabs [role=tab]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+@media (hover:hover){.i-tabs [role=tab]:hover{color:var(--text)}}
+.i-tabs .i-help{margin-inline-start:auto}
+
+.i-help{position:relative;display:inline-flex}
+.i-help-btn svg{width:16px;height:16px}
+.i-help-pop{position:absolute;z-index:20;inset-block-start:calc(100% + 6px);inset-inline-end:0;display:flex;flex-direction:column;gap:8px;width:max-content;max-width:280px;padding:12px 14px;font-size:13px;line-height:1.45;color:var(--muted)}
+.i-help-row{display:flex;align-items:baseline;gap:9px}
+.i-help-row b{font-weight:600;color:var(--text)}
+.i-help-note{padding-block-start:6px;border-block-start:1px solid var(--line);color:var(--faint)}
+
+/* the Ideas tab: one row per idea, in learning order */
+.i-list{display:flex;flex-direction:column;gap:14px;margin:14px 0 0;padding:0;list-style:none}
+.i-row{display:flex;flex-direction:column;gap:3px}
+.i-row-top{display:flex;align-items:baseline;gap:10px}
+.i-row-name{min-width:0;padding:0;border:0;background:none;color:var(--text);font:500 var(--m-title,16px)/1.35 var(--sans);text-align:start;text-wrap:pretty}
+.i-row-count{flex:none;font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.i-row-top .i-lesson{margin-inline-start:auto}
+.i-row-top>.i-mark{translate:0 1px}
+.i-row-from{margin:0;font-size:13px;line-height:1.45;color:var(--faint)}
+.i-row-from button{padding:0;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--faint) 60%,transparent);text-underline-offset:.2em}
+.i-row-from button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+@media (hover:hover){.i-row-from button:hover{color:var(--text)}}
+.i-row .i-things,.i-row .i-idea-gist{margin-inline-start:0}
+.i-row[data-folded] .i-row-name{color:var(--muted)}
+.i-row-fold{flex:none;display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;background:none;color:var(--faint);cursor:pointer;border-radius:4px}
+.i-row-fold svg{width:13px;height:13px}
+.i-row-fold:focus-visible{outline:2px solid var(--accent)}
+.i-later{margin-block-start:6px;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.i-empty{margin-block-start:14px;font-size:14px;line-height:1.5;color:var(--muted);max-width:52ch}
+
+.i-stub{position:fixed;z-index:60;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 32px));padding:10px 10px 10px 16px;border:1px solid var(--line-strong);border-radius:var(--r,10px);background:var(--pop);box-shadow:0 8px 28px rgb(0 0 0/.25);font-size:14px;line-height:1.45;color:var(--text);animation:i-stub-in 180ms cubic-bezier(.2,.8,.2,1)}
+.i-stub-kind{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+@keyframes i-stub-in{from{opacity:0;translate:-50% 6px}}
+@media (prefers-reduced-motion:reduce){.i-stub{animation:none}.i-lesson,.i-learn-line,.i-tabs [role=tab]{transition:none}}
+.i-tabs .t-tab-n{margin-inline-start:6px}
+.i-reading-say{color:var(--faint);font-size:12.5px;margin-inline-start:6px}
+/* (the shape of three ideas with two things each, the usual line, so the ideas land where these sit) */
+.i-reading-block{display:flex;flex-direction:column}
+.i-reading-block+.i-reading-block{margin-block-start:8px}
+.i-reading-row{display:block;height:10px;margin-block:5px;border-radius:4px;background:var(--raise);width:min(24ch,60%);animation:i-reading 1.6s ease-in-out infinite}
+.i-reading-thing{height:9px;margin-block:4.5px;margin-inline-start:22px;width:min(44ch,80%)}
+.i-reading-thing+.i-reading-thing{width:min(38ch,70%)}
+@keyframes i-reading{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.i-reading-row{animation:none}}

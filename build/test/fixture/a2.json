@@ -1,0 +1,26 @@
+{
+ "id": "a2", "title": "Grade a memo line", "serves": "memo", "kind": "memo-prep", "sources": ["usgs"],
+ "classes": ["meets", "misses"],
+ "rule": "Check whether the line names the temperature and compares it with 100 degrees. If it does, it meets the point. If not, it misses.",
+ "terms": {},
+ "pairs": [{"subject": "a memo line about a pot of water", "differs_in": "whether a temperature is named",
+   "a": {"case": "The water hit 100 degrees, so it boils.", "verdict": "meets", "source": "usgs", "locator": "boiling point at sea level"},
+   "b": {"case": "The water looked hot, so it boils.", "verdict": "misses", "source": "usgs", "locator": "boiling point at sea level"}}],
+ "questions": [{"q": "A memo line says the soup reached 100 degrees, so it boils. Does it meet the point, and why?",
+   "rule": "Look for a named temperature compared with 100 degrees.",
+   "must_include": ["meets", "names the temperature"], "taught_by": ["rule"],
+   "variants": [{"q": "A memo line says the tea felt warm, so it boils. Does it meet the point, and why?", "must_include": ["misses", "temperature not named"], "taught_by": ["pair:0"]}]}],
+ "practice": [
+  {"q": "The broth hit 100 degrees, so it boils.", "answer": "meets", "taught_by": ["rule"], "source": "usgs", "must_include": ["meets"]},
+  {"q": "The broth steamed a lot, so it boils.", "answer": "misses", "taught_by": ["rule"], "source": "usgs", "must_include": ["misses"]},
+  {"q": "The kettle read 100 degrees, so it boils.", "answer": "meets", "taught_by": ["rule"], "source": "usgs", "must_include": ["meets"]},
+  {"q": "The kettle whistled, so it boils.", "answer": "misses", "taught_by": ["rule"], "source": "usgs", "must_include": ["misses"]},
+  {"q": "The pan was measured at 100 degrees, so it boils.", "answer": "meets", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "The pan looked busy, so it boils.", "answer": "misses", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "The pot reached 100 degrees by the thermometer, so it boils.", "answer": "meets", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "The pot felt very warm, so it boils.", "answer": "misses", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "The flask held 100 degrees, so it boils.", "answer": "meets", "taught_by": ["rule"], "source": "usgs"},
+  {"q": "The flask fogged the glass, so it boils.", "answer": "misses", "taught_by": ["rule"], "source": "usgs"}
+ ],
+ "samples": []
+}

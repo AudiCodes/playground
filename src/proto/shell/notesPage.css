@@ -1,0 +1,72 @@
+/* Notes page (NotesPage.tsx): a calm list that drills down. One 720px column; rows divided by hairlines, not boxed. */
+.n-page{gap:16px}
+.n-page>*{width:100%;max-width:720px;margin-inline:auto}
+.n-head{min-height:36px}
+.n-head h1{flex:1;min-width:0;overflow-wrap:anywhere}
+.n-head .p-btn{flex:none}
+
+.n-crumbs{margin-block-end:-8px}
+.n-crumbs ol{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--faint)}
+.n-crumbs li{display:flex;align-items:center;gap:6px;min-width:0}
+.n-crumbs .n-crumb-root{flex:none}
+.n-crumbs li+li::before{content:"›";flex:none;color:var(--faint-ui)}
+.n-crumbs a{color:var(--muted);text-decoration:none;padding-block:10px;margin-block:-10px;border-radius:6px;transition:color 150ms ease-out}
+.n-crumbs li[aria-current]{color:var(--text)}
+@media (hover:hover){.n-crumbs a:hover{color:var(--text)}}
+
+.n-search{display:flex;align-items:center;gap:8px;height:40px;padding-inline:12px 4px;border:1px solid var(--line);border-radius:var(--r);background:color-mix(in oklab,var(--raise) 35%,transparent);transition:border-color 150ms ease-out}
+.n-search>svg{width:16px;height:16px;color:var(--faint)}
+/* (16px on touch screens: a smaller field makes iOS zoom the page on focus) */
+.n-search input{flex:1;min-width:0;height:100%;border:0;background:none;color:inherit;font:inherit;outline:none}
+@media (pointer:coarse){.n-search input{font-size:16px}}
+.n-search input::placeholder{color:var(--faint)}
+.n-search input::-webkit-search-cancel-button{display:none}
+.n-search:focus-within{border-color:var(--muted)}
+.n-clear{position:relative;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:var(--r-sm);background:none;color:var(--faint);cursor:pointer;transition:color 150ms ease-out,background-color 150ms ease-out}
+.n-clear svg{width:16px;height:16px}
+.n-clear::before{content:"";position:absolute;inset:-4px}
+@media (hover:hover){.n-clear:hover{color:var(--text);background:var(--raise)}}
+
+.n-list{display:flex;flex-direction:column}
+.n-list>li+li{border-block-start:1px solid var(--line)}
+.n-row{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 12px;margin-inline:-12px;border-radius:var(--r);color:inherit;text-decoration:none;cursor:pointer;transition:background-color 150ms ease-out}
+.n-row>svg:first-child{width:18px;height:18px;color:var(--faint)}
+.n-row-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.n-row-title{font-size:15px;font-weight:500}
+.n-row-meta{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.n-chev{width:14px;height:14px;color:var(--faint-ui);transition:translate 150ms ease-out,color 150ms ease-out}
+@media (hover:hover){
+  .n-row:hover{background:color-mix(in oklab,var(--raise) 55%,transparent)}
+  .n-row:hover .n-chev{color:var(--muted);translate:2px 0}
+  /* a hovered row covers the hairlines above and below it, so its rounded fill is not cut by them */
+  .n-list>li:hover,.n-list>li:hover+li{border-color:transparent}
+}
+.n-row:active{background:var(--raise)}
+.n-ghost{cursor:default;pointer-events:none}
+.n-ghost::before{content:"";width:38%;height:12px;border-radius:6px;background:var(--raise)}
+
+.n-section{display:flex;flex-direction:column;gap:8px}
+.n-section .p-section{display:flex;align-items:baseline;gap:8px;margin:0}
+.n-section+.n-section{margin-block-start:12px}
+.n-num{font-weight:400;color:var(--faint-ui);font-variant-numeric:tabular-nums}
+.n-count{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;text-wrap:pretty}
+
+.n-notes{display:flex;flex-direction:column;gap:8px}
+/* (its own class: .p-note is a typed note on a sketch, which is placed absolutely) */
+.n-note{display:flex;flex-direction:column;gap:6px;width:100%;padding:12px 14px 12px 16px;border:1px solid var(--line);border-inline-start:3px solid var(--mk);border-radius:var(--r);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color 150ms ease-out,background-color 150ms ease-out,scale 150ms ease-out}
+@media (hover:hover){.n-note:hover{border-block-color:var(--line-strong);border-inline-end-color:var(--line-strong);background:color-mix(in oklab,var(--raise) 40%,transparent)}}
+.n-note:active{scale:.99}
+.n-note-text{font-size:15px;font-weight:500;white-space:pre-wrap;text-wrap:pretty;overflow-wrap:anywhere}
+.n-note-quote{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.n-note-foot{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.n-note-foot>.p-trunc{flex:1}
+.n-jump{display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--muted);opacity:0;transition:opacity 150ms ease-out}
+.n-jump svg{width:12px;height:12px}
+.n-note:is(:hover,:focus-visible) .n-jump{opacity:1}
+@media (hover:none){.n-jump{opacity:1}}
+
+.n-empty{display:flex;flex-direction:column;gap:6px;padding-block:8px}
+.n-empty h2{font-size:15px;font-weight:500}
+.n-empty p{max-width:52ch;color:var(--muted);text-wrap:pretty}
+
+@media (prefers-reduced-motion:reduce){.n-chev,.n-row,.n-jump,.n-note{transition:none}.n-row:hover .n-chev{translate:none}}

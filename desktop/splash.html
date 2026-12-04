@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Playground</title>
+<style>
+  :root { color-scheme: dark; --bg: #1a1917; --raise: #262522; --line: #34322e; --text: #ecebe7; --muted: #a6a39c; --accent: oklch(0.74 0.14 280); --ok: oklch(0.80 0.12 165); --danger: oklch(0.72 0.16 25); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; padding: 52px 28px 24px; background: var(--bg); color: var(--text); font: 14px/1.45 -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-app-region: drag; user-select: none; cursor: default; }
+  button, a, .url { -webkit-app-region: no-drag; }
+  h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .sub { margin: 0 0 20px; color: var(--muted); text-wrap: pretty; }
+  ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--raise); }
+  li { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; }
+  li + li { border-top: 1px solid var(--line); }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  li[data-status="starting"] .dot { background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+  li[data-status="running"] .dot, li[data-status="started"] .dot { background: var(--ok); }
+  li[data-status="failed"] .dot { background: var(--danger); }
+  .name { flex: 1; min-width: 0; }
+  .what { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  button { height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--raise); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; transition: background-color 120ms ease-out, transform 120ms ease-out; }
+  button.primary { border-color: transparent; background: var(--accent); color: #17161a; }
+  button.quiet { height: 32px; padding: 0 10px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  button:active { transform: scale(0.98); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) { button:hover { background: #2f2d2a; } button.primary:hover { background: oklch(0.78 0.14 280); } }
+  .note { min-height: 20px; margin: 10px 0 0; color: var(--muted); font-size: 13px; text-wrap: pretty; }
+  .note.bad { color: var(--danger); }
+  .url { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--raise); color: var(--muted); font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; user-select: text; cursor: text; max-height: 76px; overflow: auto; }
+  .code { margin: 0 0 16px; padding: 14px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--raise); color: var(--text); font: 600 28px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.14em; text-align: center; font-variant-numeric: tabular-nums; user-select: text; cursor: text; -webkit-app-region: no-drag; }
+  .sub.small { margin: 0; font-size: 13px; }
+  li[data-status="blocked"] .dot { background: var(--danger); }
+  [hidden] { display: none !important; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { li[data-status="starting"] .dot { animation: none; } button { transition: none; } button:active { transform: none; } }
+</style>
+</head>
+<body>
+  <section id="services">
+    <h1>Starting Playground</h1>
+    <p class="sub" id="services-sub">Checking what is already running on this Mac.</p>
+    <ul id="list" aria-live="polite"></ul>
+    <p class="note" id="services-note"></p>
+  </section>
+  <div class="actions">
+    <button id="retry" hidden>Try again</button>
+  </div>
+  <script src="splash.js"></script>
+</body>
+</html>

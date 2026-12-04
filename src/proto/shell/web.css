@@ -1,0 +1,91 @@
+/* The Web and VS Code panels: the page itself fills the panel; a thin address bar above a web page. */
+.wb{flex:1;min-height:0;display:flex;flex-direction:column}
+.wb-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line, #2c2c2c);flex-shrink:0}
+.wb-url{flex:1;min-width:0;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--line, #2c2c2c);background:transparent;color:inherit;font:inherit;font-size:13px}
+.wb-btn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;border:0;background:none;color:inherit;opacity:.7;cursor:pointer;flex-shrink:0}
+.wb-btn:hover:not(:disabled){opacity:1;background:rgba(127,127,127,.15)}
+.wb-btn:disabled{opacity:.3;cursor:default}
+.wb-btn svg{width:16px;height:16px}
+.wb-frame{flex:1;min-height:0;width:100%;border:0;background:#fff}
+.wb-empty{padding:16px}
+/* a page known to draw nothing in a frame: said in the frame's place (the look is the Reader's own, proto.css p-doc-shut) */
+.wb-shut{flex:1;min-height:0}
+.wb-shut .p-doc-shut-host{font-size:15px;color:var(--text);font-weight:600}
+.wb-down{padding:16px;gap:6px}
+.wb-retry{align-self:flex-start;margin-top:6px}
+.wb-note{margin:0;padding:6px 10px;font-size:12px;border-top:1px solid var(--line, #2c2c2c)}
+webview.wb-frame{display:flex}
+/* the desktop browser: a row of tabs above the address bar, and the tabs' pages stacked so each stays alive */
+.wb-tabs{display:flex;align-items:center;gap:2px;padding:5px 6px 0;flex-shrink:0;min-width:0;overflow:hidden}
+.wb-tab{display:flex;align-items:center;gap:6px;flex:0 1 180px;min-width:44px;height:28px;padding:0 4px 0 9px;border-radius:7px 7px 0 0;font-size:12.5px;color:inherit;opacity:.62;cursor:default;user-select:none;transition:background-color 120ms ease-out,opacity 120ms ease-out}
+.wb-tab:hover{opacity:.9;background:rgba(127,127,127,.1)}
+.wb-tab[aria-selected=true]{opacity:1;background:rgba(127,127,127,.18)}
+.wb-tab:focus-visible{outline:2px solid var(--accent,#7c7cff);outline-offset:-2px}
+.wb-tab-name{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wb-tab-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:currentColor;opacity:.25}
+.wb-tab-dot[data-busy]{opacity:1;background:var(--accent,#7c7cff);animation:wb-pulse 900ms ease-in-out infinite alternate}
+@keyframes wb-pulse{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wb-tab-dot[data-busy]{animation:none}}
+.wb-tab-x{display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:5px;background:none;color:inherit;opacity:0;cursor:pointer;flex-shrink:0}
+.wb-tab:hover .wb-tab-x,.wb-tab[aria-selected=true] .wb-tab-x,.wb-tab-x:focus-visible{opacity:.7}
+.wb-tab-x:hover{opacity:1;background:rgba(127,127,127,.25)}
+.wb-tab-x svg{width:12px;height:12px}
+.wb-tab-new{width:24px;height:24px}
+.wb-views{position:relative;flex:1;min-height:0;background:#fff}
+/* a tab that does not show keeps its size and is only hidden: a webview with display:none stops drawing */
+webview.wb-view{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+webview.wb-view[data-on]{visibility:visible}
+/* The Browser panel as the remote of the learner's own browser (RealBrowser.tsx): what Playground is doing there, and Stop. */
+.rb{font-size:13px;color:var(--text,inherit)}
+.rb-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line,#2c2c2c);flex-shrink:0}
+.rb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--faint-ui,#777)}
+.rb[data-state=ready] .rb-dot{background:var(--ok,#4ade80)}
+.rb[data-state=paused] .rb-dot{background:var(--danger,#f87171)}
+.rb-title{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.rb-title strong{font-weight:600;font-size:13.5px}
+.rb-title span{color:var(--muted,#999);text-wrap:pretty}
+.rb-head .p-btn{flex:none}
+.rb-notice{margin:0;padding:8px 12px;border-bottom:1px solid var(--line,#2c2c2c);background:color-mix(in oklab,var(--now,#6ea0ff) 12%,transparent);text-wrap:pretty}
+.rb-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:18px;padding:14px 12px}
+.rb-body h3{margin:0 0 6px;font:600 12px/1.3 var(--sans,inherit);color:var(--muted,#999)}
+.rb-page{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line,#2c2c2c);border-radius:9px}
+.rb-page strong{font-weight:500;font-size:14px;overflow-wrap:anywhere}
+.rb-page span{color:var(--muted,#999);overflow-wrap:anywhere}
+.rb-faint,.rb-page .rb-faint{color:var(--faint,#888);font-size:12px}
+.rb-none{margin:0;color:var(--faint,#888);text-wrap:pretty}
+.rb-list,.rb-log{margin:0;padding:0;list-style:none;border-top:1px solid var(--line,#2c2c2c)}
+.rb-list li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line,#2c2c2c);min-width:0}
+.rb-grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rb-list .rb-faint{flex:none;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rb-log li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--line,#2c2c2c)}
+.rb-log time{color:var(--faint,#888);font-variant-numeric:tabular-nums}
+.rb-log span{overflow-wrap:anywhere}
+.rb-log [data-bad] span{color:var(--muted,#999)}
+.rb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-top:1px solid var(--line,#2c2c2c);flex-shrink:0;font-size:12px;color:var(--faint,#888)}
+.rb-link,.rb-back{border:0;background:none;color:var(--muted,#999);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;flex:none}
+.rb-link:hover,.rb-back:hover{color:var(--text,inherit)}
+.rb-link:focus-visible,.rb-back:focus-visible{outline:2px solid var(--accent,#7c7cff);outline-offset:2px;border-radius:4px}
+.rb-back{align-self:flex-start;padding:6px 10px;flex-shrink:0}
+/* the same browser's row on the Connections page */
+.rb-code{display:flex;flex-direction:column;gap:4px;margin-block-start:8px;padding:12px 14px;border:1px solid var(--line-strong,#444);border-radius:10px;max-width:420px}
+.rb-code-digits{font:600 24px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;font-variant-numeric:tabular-nums;user-select:all}
+.rb-steps{margin-block-start:8px;font-size:13px;color:var(--muted,#999);max-width:65ch}
+.rb-steps summary{cursor:pointer;color:var(--text,inherit);font-weight:500;border-radius:4px}
+.rb-steps summary:focus-visible{outline:2px solid var(--accent,#7c7cff);outline-offset:2px}
+.rb-steps ol{margin:8px 0;padding-inline-start:20px;list-style:decimal;display:flex;flex-direction:column;gap:4px}
+.rb-steps li{overflow-wrap:anywhere}
+.rb-waiting{color:var(--text,inherit)}
+/* the card on the page (WallCard.tsx): over the page in the Mac app, in the frame's place on the website */
+.wb-card{position:absolute;inset:auto 16px 16px;z-index:1;max-width:480px;margin-inline:auto;padding:14px;border:1px solid var(--line-strong,#3a3a3a);border-radius:14px;background:var(--side,#1b1b1b);color:var(--text,inherit);box-shadow:var(--elev-pop,0 8px 24px rgba(0,0,0,.25));display:flex;flex-direction:column;gap:8px;animation:wb-card-in 160ms ease-out}
+.wb-card h3{margin:0;font-size:15px;font-weight:600;text-wrap:balance}
+.wb-card p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted,#999);text-wrap:pretty;max-width:60ch}
+.wb-card-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.wb-card-acts .p-btn{min-height:36px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.wb-card-acts .p-btn svg{width:14px;height:14px}
+.wb-card-quiet{border-color:transparent!important;background:none!important;color:var(--muted,#999)!important}
+.wb-card .rb-link{align-self:flex-start}
+.wb-walled{position:relative;display:grid;place-items:center}
+.wb-walled .wb-card{position:static;width:calc(100% - 32px)}
+@keyframes wb-card-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wb-card{animation:none}}
+.wb-card-acts a.p-btn:not(.p-btn-primary){color:var(--text,inherit)}

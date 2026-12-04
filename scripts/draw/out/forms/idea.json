@@ -1,0 +1,17 @@
+{"title": "Every form, by hand", "points": [
+ {"title": "bars and count", "intro": ["bars"], "example": {"setup": "count", "steps": []},
+  "draw": {"intro": {"form": "bars", "unit": "$", "bars": [{"label": "Simple interest, 30 years", "value": 4000}, {"label": "Compound interest, 30 years", "value": 17449, "text": "about $17,449"}]},
+           "example": {"form": "count", "groups": [{"label": "4 bits: one at a time", "n": 1}, {"label": "4 qubits: all at once", "n": 16}]}}},
+ {"title": "line and change", "intro": ["line"], "example": {"setup": "change", "steps": []},
+  "draw": {"intro": {"form": "line", "min": 0, "max": 30, "unit": "years", "marks": [{"at": 3, "label": "3% doubles: 24 yr"}, {"at": 7.2, "label": "10%: 7.2 yr"}, {"at": 12, "label": "6%: 12 yr"}, {"at": 24, "label": "3%: 24 years"}]},
+           "example": {"form": "change", "before": {"label": "Start", "value": 1000, "text": "$1,000"}, "after": {"label": "After 3 years", "value": 1331, "text": "$1,331"}, "by": "10% a year, compounded"}}},
+ {"title": "steps and grid", "intro": ["steps"], "example": {"setup": "grid", "steps": []},
+  "draw": {"intro": {"form": "steps", "steps": [{"label": "Start", "value": 1000, "text": "$1,000"}, {"label": "Year 1", "value": 1100, "text": "$1,100"}, {"label": "Year 2", "value": 1210, "text": "$1,210"}, {"label": "Year 3", "value": 1331, "text": "$1,331"}]},
+           "example": {"form": "grid", "rows": 4, "cols": 4, "label": "4 bits: 16 patterns", "cells": ["0000","0001","0010","0011","0100","0101","0110","0111","1000","1001","1010","1011","1100","1101","1110","1111"], "on": [5]}}},
+ {"title": "curve and table", "intro": ["curve"], "example": {"setup": "table", "steps": []},
+  "draw": {"intro": {"form": "curve", "x": "years", "y": "dollars", "curves": [{"label": "Compound", "points": [[0,1000],[10,2594],[20,6727],[30,17449]]}, {"label": "Simple", "points": [[0,1000],[10,2000],[20,3000],[30,4000]]}]},
+           "example": {"form": "table", "head": ["How often", "After 1 year"], "rows": [["Once a year", "$1,100"], ["Twice a year", "$1,102.50"], ["Every month", "$1,104.71"]]}}},
+ {"title": "steps without values", "intro": ["s"], "example": {"setup": "change no values", "steps": []},
+  "draw": {"intro": {"form": "steps", "steps": [{"label": "Set up the qubits"}, {"label": "Apply quantum gates that rotate probabilities"}, {"label": "Measure: each qubit collapses to 0 or 1"}]},
+           "example": {"form": "change", "before": {"label": "Photon in superposition"}, "after": {"label": "Horizontal or vertical"}, "by": "measured by a filter"}}}
+]}

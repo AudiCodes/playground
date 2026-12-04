@@ -1,0 +1,23 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+video	1 intro	0	1	0	2	0	2	5	Three-box sentence flow; card text tiny; 14 nm and few atoms not drawn
+video	1 example	0	1	0	2	1	2	6	Box chain restates steps; barrier thickness not drawn as a size
+video	2 intro	0	1	2	2	1	2	8	Box sequence qubit, measure, collapse; no superposition shape
+video	2 example	0	1	2	2	1	2	8	Same box sequence with photon wording; no polarization drawn
+video	3 intro	0	0	0	1	2	0	3	Citation only box 'From 3:42 in Quantum...'; text touches box edge
+video	3 example	0	0	0	1	2	2	5	Two boxes; 16 vs 1 only in words; stray orphan 1 wraps
+video	4 intro	0	0	0	2	2	0	4	Citation only box 'From 5:09 in Quantum...'
+video	4 example	0	0	0	2	1	2	5	1,000,000 vs 1,000 as words, equal-size boxes, no scale
+idea	1 intro	0	0	0	2	1	2	5	Two ovals into a box; two values only in words; card text small
+idea	1 example	0	0	0	2	2	2	6	Boxes and arrows restate steps; readable in card
+idea	2 intro	0	1	2	1	1	2	7	Two box rows; arrow label sits on line, box text touches edge
+idea	2 example	0	1	2	1	1	2	7	Vertical box sequence; last label touches edges; small on board
+idea	3 intro	0	0	0	1	1	2	4	Two boxes with arrow; sqrt not drawn; label overlaps arrow
+idea	3 example	0	0	0	2	1	2	5	1,000,000 and 1,000 equal boxes, words only
+interest	1 intro	0	1	2	2	0	2	7	Three-box flow, card text unreadably small
+interest	1 example	0	1	0	0	0	2	3	Dollar amounts as words in boxes; x3 struck by line; tiny in card
+interest	2 intro	1	1	2	0	0	2	6	Loop shows compounding but arrow labels struck through, tiny in card
+interest	2 example	0	1	0	0	0	2	3	Balances only as words, equal boxes; +$ labels struck through
+interest	3 intro	0	0	2	2	2	2	8	Boxes say straight line and curve; no graph drawn
+interest	3 example	0	0	0	0	0	2	2	Broken layout, truncated arrow, struck labels, $17,449 vs $4,000 not sized
+interest	4 intro	0	1	2	2	1	2	8	Three-box flow restating the step
+interest	4 example	0	0	0	0	0	2	2	$ amounts as words; +$2.50 floats, about $2.21 struck through

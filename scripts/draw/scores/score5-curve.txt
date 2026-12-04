@@ -1,0 +1,3 @@
+A=h5 B=h3, interest p3 only
+A intro 2 2 2 2 1 2 = 11; A example 12
+B intro 2 1 2 2 1 2 = 10; B example 12

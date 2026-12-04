@@ -1,0 +1,11 @@
+{
+  "name": "terminal-look",
+  "displayName": "Playground: terminal for the tutor",
+  "description": "Writes each command run in the terminal, and what it printed, to a file on this Mac that the Playground tutor reads. Nothing leaves the Mac from here.",
+  "publisher": "playground",
+  "version": "0.0.1",
+  "engines": {"vscode": "^1.93.0"},
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "extensionKind": ["workspace"]
+}

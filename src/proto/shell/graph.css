@@ -1,0 +1,122 @@
+/* The Graph page (Graph.tsx): a list of ideas and, beside it, the picture. Everything sits on the app's own surface in
+   every theme. --g-1 to --g-8 are the colours a cluster can wear (graphView.ts SLOTS), one set chosen for dark
+   surfaces and one for light; the canvas reads them from here. */
+:root{--g-1:#3987e5;--g-2:#d95926;--g-3:#199e70;--g-4:#c98500;--g-5:#d55181;--g-6:#008300;--g-7:#9085e9;--g-8:#e66767}
+:root[data-theme=light]{--g-1:#2a78d6;--g-2:#eb6834;--g-3:#1baf7a;--g-4:#eda100;--g-5:#e87ba4;--g-6:#008300;--g-7:#6250d6;--g-8:#e34948}
+.g-page{flex:1;min-height:0;display:flex;flex-direction:column;container-type:inline-size}
+.g-head{display:flex;align-items:center;gap:8px 14px;padding:14px clamp(16px,3vw,28px);flex-wrap:wrap}
+.g-head h1{font:600 22px/1.2 var(--sans);letter-spacing:-.01em}
+.g-count{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.g-head-end{margin-inline-start:auto;display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.g-head-end .u-input{min-height:32px;padding-block:4px;font-size:14px}
+.g-search{width:200px}
+.g-filter{position:relative;width:220px}
+.g-filter-btn{display:flex;align-items:center;width:100%;text-align:start}
+/* the filter's list: under its button, as tall as the page allows, each row a name and how many ideas */
+.g-filter-pop{inset-block-start:calc(100% + 6px);inset-inline-end:0;width:min(320px,calc(100vw - 32px));max-height:min(64vh,520px);overflow-y:auto;display:flex;flex-direction:column;gap:1px;transform-origin:top right}
+.g-filter-pop .p-menu-item{flex:none;font-size:14px;color:inherit}
+.g-filter-pop .p-menu-label span{color:var(--faint)}
+.g-filter-pop [role=menuitemradio][aria-checked=true]{background:var(--raise)}
+.g-filter-name{flex:1;min-width:0}
+.g-filter-n{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.g-tick{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:4px;border:1.5px solid var(--g)}
+[aria-checked=true]>.g-tick{background:var(--g)}
+.g-tick svg{width:12px;height:12px;color:var(--bg);stroke-width:3}
+
+/* under the head: what can be done with what is showing, and the sorting of ideas into subjects */
+.g-bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:0 clamp(16px,3vw,28px) 12px}
+.g-acts,.g-tools-form,.g-sort,.g-sort-run{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.g-acts .p-btn svg{width:16px;height:16px;color:var(--muted)}
+.g-acts-what,.g-tools-form label,.g-sort-n,.g-sort-run{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-tools-form .u-input{width:200px;min-height:32px;padding-block:4px;font-size:14px}
+.g-bar-err{font-size:13px;color:var(--danger)}
+.g-sort{margin-inline-start:auto}
+.g-sort progress{appearance:none;width:120px;height:4px;border:0;border-radius:2px;background:var(--raise);overflow:hidden}
+.g-sort progress::-webkit-progress-bar{background:var(--raise)}
+.g-sort progress::-webkit-progress-value{background:var(--text);transition:width 300ms ease-out}
+.g-sort progress::-moz-progress-bar{background:var(--text)}
+.g-body{position:relative;flex:1;min-height:0;display:flex;border-block-start:1px solid var(--line)}
+
+/* the list: one heading per test or whiteboard, the ideas under it */
+.g-side{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.g-list{flex:1;min-height:0;overflow-y:auto;padding:0 clamp(8px,2vw,16px) 40px;scroll-padding-block:44px 12px}
+.g-list section,.g-list-none{max-width:760px}
+.g-list ul{list-style:none;display:flex;flex-direction:column;gap:1px}
+.g-group{position:sticky;inset-block-start:0;z-index:var(--z-raised);display:flex;align-items:center;gap:8px;padding:18px 12px 8px;background:var(--bg);font:600 12px/1.3 var(--sans);color:var(--muted)}
+.g-group i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--faint-ui)}
+.g-group-n{margin-inline-start:auto;padding-inline-start:8px;font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+.g-idea{display:flex;flex-direction:column;gap:2px;width:100%;padding:8px 12px;border:0;border-radius:var(--r-sm);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color 150ms ease-out}
+@media (hover:hover){.g-idea:hover{background:color-mix(in oklab,var(--raise) 55%,transparent)}}
+.g-idea[aria-pressed=true]{background:var(--raise)}
+.g-idea:focus-visible{outline-offset:-2px}
+.g-idea-name{font:500 14px/1.35 var(--sans);text-wrap:pretty}
+.g-idea-say{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.45;color:var(--muted)}
+.g-idea-picked{font-weight:400;color:var(--faint)}
+/* an idea the tutor only taught is faint; one the learner did something with is solid */
+.g-idea[data-hold=seen] .g-idea-name{font-weight:400;color:var(--muted)}
+.g-idea[data-hold=seen] .g-idea-say{color:var(--faint)}
+.g-card-hold{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.g-card-hold[data-hold=yours]{color:var(--text)}
+.g-card-facts{margin:0;font-size:13px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-card-retire{align-self:flex-start}
+.g-card-retired{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:13px;color:var(--muted)}
+.g-idea[data-retired]{opacity:.5}
+.g-idea[data-picked]{box-shadow:inset 2px 0 0 var(--text)}
+.g-list-none{padding:24px 12px;font-size:14px;color:var(--muted);text-wrap:pretty}
+
+/* the picture: put away unless asked for; beside the list when there is room, under it when there is not */
+.g-stage{position:relative;flex:1.7;min-width:0;display:none;border-inline-start:1px solid var(--line)}
+.g-body[data-picture] .g-stage{display:block}
+.g-body[data-picture] .g-side{flex:0 0 clamp(300px,34%,420px)}
+.g-body[data-picture] .g-idea-say{-webkit-line-clamp:1}
+.g-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+.g-canvas:active{cursor:grabbing}
+.g-tools{position:absolute;inset-inline-end:12px;inset-block-end:12px;display:flex;flex-direction:column;gap:2px;padding:3px;border-radius:var(--r);background:var(--pop);border:1px solid var(--line)}
+/* bridges: the ideas that link two subjects, docked under the list so they never cover the picture */
+.g-bridges{flex:none;max-height:38%;overflow-y:auto;padding:6px clamp(8px,2vw,16px) 10px;border-block-start:1px solid var(--line)}
+.g-bridges summary{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:var(--r-sm);font:600 12px/1.3 var(--sans);color:var(--muted);cursor:pointer;list-style:none}
+.g-bridges summary::-webkit-details-marker{display:none}
+.g-bridges-n{margin-inline-start:auto;font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+.g-bridges p{padding:0 12px 6px;font-size:12px;color:var(--faint)}
+.g-bridges ul{list-style:none;display:flex;flex-direction:column;gap:1px}
+.g-bridge{display:flex;flex-direction:column;gap:1px;width:100%;padding:6px 12px;border:0;border-radius:var(--r-sm);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color 150ms ease-out}
+@media (hover:hover){.g-bridge:hover{background:var(--raise)}}
+.g-bridge[aria-pressed=true]{background:var(--raise)}
+.g-bridge:focus-visible{outline-offset:-2px}
+.g-bridge-name{font:500 13px/1.35 var(--sans)}
+.g-bridge-of{font-size:12px;line-height:1.35;color:var(--muted)}
+.g-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+.g-empty h2{font:600 19px/1.3 var(--sans);text-wrap:balance}
+.g-empty p{max-width:46ch;font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.g-empty .p-btn{margin-block-start:6px}
+
+/* the card of the idea picked: over the picture's corner, or in the room beside the list when the picture is put away */
+.g-card{position:absolute;z-index:var(--z-overlay);inset-block-start:12px;inset-inline-end:12px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--r);background:var(--pop);border:1px solid var(--line);box-shadow:var(--elev-pop);animation:g-card-in 160ms var(--ease)}
+@keyframes g-card-in{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.g-card{animation:none}}
+.g-card h2{font:600 16px/1.3 var(--sans);padding-inline-end:28px;text-wrap:balance}
+.g-card h3{margin-block-start:8px;font:600 12px/1.3 var(--sans);color:var(--faint)}
+.g-card-say{font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.g-card-x{position:absolute;inset-block-start:8px;inset-inline-end:8px}
+.g-card ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.g-card-alias li{font-size:13px;line-height:1.5;color:var(--muted)}
+.g-card-from a{display:flex;align-items:center;gap:8px;min-height:32px;margin-inline:-8px;padding:0 8px;border-radius:var(--r-sm);font-size:14px;color:var(--text);text-decoration:none;transition:background-color 150ms ease-out}
+@media (hover:hover){.g-card-from a:hover{background:var(--raise)}}
+.g-card-from svg{flex:none;width:16px;height:16px;color:var(--faint)}
+.g-card-none{font-size:13px;color:var(--faint)}
+.g-card ul.g-card-fields{flex-direction:row;flex-wrap:wrap;gap:6px}
+.g-chip{min-height:26px;padding:2px 10px;border:1px solid var(--line-strong);border-radius:999px;background:none;color:var(--text);font:500 12px/1.3 var(--sans);cursor:pointer;transition:background-color 150ms ease-out}
+@media (hover:hover){.g-chip:hover{background:var(--raise)}}
+.g-card-acts{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:10px}
+@container (min-width:761px){.g-body[data-card]:not([data-picture]) .g-list{padding-inline-end:376px}}
+@container (min-width:1180px){.g-body:not([data-picture]) .g-card{inset-inline:calc(clamp(8px,2vw,16px) + 776px) auto}}
+@container (max-width:760px){
+  .g-body{flex-direction:column}
+  .g-body[data-picture] .g-side{flex:1 1 0}
+  .g-body[data-picture] .g-stage{flex:0 0 45%;border-inline-start:0;border-block-start:1px solid var(--line)}
+  .g-card{inset-block:auto 8px;inset-inline:8px;width:auto;max-height:60%}
+  .g-body[data-card] .g-tools{display:none}
+  .g-bridges{display:none}
+  .g-sort{margin-inline-start:0}
+}
+@media (pointer:coarse){.g-filter-pop .p-menu-item,.g-bridge{min-height:44px}.g-chip{min-height:36px}.g-card-from a{min-height:44px}.g-tools .p-icon-btn{min-width:44px;min-height:44px}.g-idea{padding-block:11px}.g-head-end .u-input{font-size:16px}}

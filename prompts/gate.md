@@ -1,0 +1,1 @@
+The goal decides the gate. A real external test (exam, quiz, certification, competition) -> gate "exam": that test's format. Judge, invest or decide -> "memo": a one-page memo answering 1-2 named questions. Build or make -> "artifact". Perform -> "performance". Explain or teach -> "explanation". Never give a memo gate to a goal that is not about writing a memo or judgment.

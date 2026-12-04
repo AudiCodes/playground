@@ -1,0 +1,245 @@
+{
+  "ms": 12556,
+  "points": [
+    {
+      "draw": {
+        "example": {
+          "bars": [
+            {
+              "label": "Transistor",
+              "text": "14 nm",
+              "value": 14
+            },
+            {
+              "label": "Red blood cell",
+              "text": "7,000 nm",
+              "value": 7000
+            }
+          ],
+          "form": "bars",
+          "unit": "nanometers"
+        },
+        "intro": {
+          "form": "line",
+          "marks": [
+            {
+              "at": 14,
+              "label": "Transistor"
+            },
+            {
+              "at": 7000,
+              "label": "Red blood cell"
+            }
+          ],
+          "max": 7000,
+          "min": 0,
+          "unit": "nanometers"
+        }
+      },
+      "example": {
+        "setup": "A transistor measures 14 nanometers today. A red blood cell is 500 times bigger than that. Compare the two sizes to see how close to atom scale we are.",
+        "steps": [
+          "Red blood cell size is 500 times 14 nanometers.",
+          "500 × 14 = 7,000 nanometers.",
+          "So the transistor is tiny already, and shrinking further reaches a few atoms.",
+          "At that size, electrons may tunnel through a blocked switch, so it fails."
+        ]
+      },
+      "from": {
+        "kind": "captions",
+        "label": "2:15 in Quantum Computers Explained – Limits of Human Technology",
+        "t": 135,
+        "videoId": "JhHMJCUmq28"
+      },
+      "idea": "n1761csfrzf0dm8410wf7nj1898kbjk9",
+      "intro": [
+        "A transistor is a tiny switch that blocks or opens the way for electrons. Today's transistors are about 14 nanometers wide. As they shrink toward a few atoms, electrons can jump through a blocked switch by quantum tunneling. Then the switch stops working reliably, so ordinary computers cannot keep getting smaller."
+      ],
+      "passage": "and 500 times smaller than a red blood cell. As transistors are shrinking to the size of only a few atoms, electrons may just transfer themselves to the other side of a blocked passage via a process called Quantum Tunneling. In the quantum realm, physics works quite differently from the predictable ways we're used to, and traditional computers just stop making sense. We are approaching a real physical barrier for our technological progress. To solve this problem, scientists are trying to use these unusual quantum properties to their advantage by building quantum computers. In normal computers, bits are the smallest unit of information. Quantum computers use qubits which can also be set to one of two values.",
+      "quote": "As transistors are shrinking to the size of only a few atoms, electrons may just transfer themselves to the other side of a blocked passage via a process called Quantum Tunneling.",
+      "title": "Shrinking transistors hit a quantum limit that breaks normal computers"
+    },
+    {
+      "draw": {
+        "example": {
+          "form": "states",
+          "panels": [
+            {
+              "cells": [
+                "0",
+                "1"
+              ],
+              "cols": 2,
+              "label": "Unmeasured photon",
+              "on": [
+                0,
+                1
+              ],
+              "rows": 1
+            },
+            {
+              "by": "measuring it",
+              "cells": [
+                "0",
+                "1"
+              ],
+              "cols": 2,
+              "label": "After filter",
+              "on": [
+                1
+              ],
+              "rows": 1
+            }
+          ]
+        },
+        "intro": {
+          "form": "states",
+          "panels": [
+            {
+              "cells": [
+                "0",
+                "1"
+              ],
+              "cols": 2,
+              "label": "Bit",
+              "on": [
+                0
+              ],
+              "rows": 1
+            },
+            {
+              "by": "superposition",
+              "cells": [
+                "0",
+                "1"
+              ],
+              "cols": 2,
+              "label": "Qubit",
+              "on": [
+                0,
+                1
+              ],
+              "rows": 1
+            }
+          ]
+        }
+      },
+      "example": {
+        "setup": "A photon qubit is in superposition of horizontal polarization (0) and vertical polarization (1). You send it through a filter to test it.",
+        "steps": [
+          "Before the test, the photon is a mix of both states, with probabilities for each.",
+          "The filter measures it, so it must decide.",
+          "It collapses to either horizontal or vertical.",
+          "You could not predict which one it would be."
+        ]
+      },
+      "from": {
+        "kind": "captions",
+        "label": "2:58 in Quantum Computers Explained – Limits of Human Technology",
+        "t": 178,
+        "videoId": "JhHMJCUmq28"
+      },
+      "idea": "n17f7y4mdz0h5a3hpvbe5her318kayft",
+      "intro": [
+        "A normal bit is either 0 or 1. A qubit is a two-level quantum system, such as a photon's polarization. It can be in any mix of 0 and 1 at once, called superposition. When you measure it, it collapses to one definite value, and you could not predict which."
+      ],
+      "passage": "A qubit can be any two level quantum system, such as a spin and a magnetic field, or a single photon. 0 and 1 are this system's possible states, like the photons horizontal or vertical polarization. In the quantum world, the qubit doesn't have to be just one of those, it can be in any proportions of both states at once. This is called superposition. But as soon as you test its value, say, by sending the photon through a filter, it has to decide to be either vertically or horizontally polarized. So as long as it's unobserved, the qubit is in a superposition of probabilities for 0 and 1, and you can't predit which it'll be. But the instant you measure it, it collapses into one of the definite states.",
+      "quote": "In the quantum world, the qubit doesn't have to be just one of those, it can be in any proportions of both states at once.",
+      "title": "A qubit can be in both 0 and 1 until measured"
+    },
+    {
+      "draw": {
+        "example": {
+          "form": "count",
+          "groups": [
+            {
+              "label": "4 bits, used at once",
+              "n": 1
+            },
+            {
+              "label": "4 qubits, held at once",
+              "n": 16
+            }
+          ]
+        },
+        "intro": {
+          "form": "count",
+          "groups": [
+            {
+              "label": "Bits at once",
+              "n": 1
+            },
+            {
+              "label": "Qubits at once",
+              "n": 16
+            }
+          ]
+        }
+      },
+      "example": {
+        "setup": "You have 4 classical bits and 4 qubits in superposition. How many combinations can each hold at one time?",
+        "steps": [
+          "Four bits have 2 × 2 × 2 × 2 = 16 possible configurations.",
+          "A classical register uses just one of them at a time.",
+          "Four qubits in superposition are in all 16 at once.",
+          "Adding qubits keeps doubling this; twenty reach about a million."
+        ]
+      },
+      "from": {
+        "kind": "captions",
+        "label": "3:42 in Quantum Computers Explained – Limits of Human Technology",
+        "t": 222,
+        "videoId": "JhHMJCUmq28"
+      },
+      "intro": [
+        "Four ordinary bits can be in 2 to the power of 4, or 16, possible configurations, but only one at a time. Four qubits in superposition can be in all 16 at once. Each extra qubit doubles that number, so twenty qubits can already store a million values in parallel."
+      ],
+      "passage": "Superposition is a game changer. Four classical bits can be in one of two to the power of four different configurations at a time. That's 16 possible combinations, out of which you can use just one. Four qubits in superposition, however, can be in all of those 16 combinations at once. This number grows exponentially with each extra qubit. Twenty of them can already store a million values in parallel. A really weird and unintuitive property qubits can have is Entanglement, a close connection that makes each of the qubits react to a change in the other's state instantaneously, no matter how far they are apart. This means when measuring just one entangled qubit, you can directly deduce properties of it's partners",
+      "quote": "Four qubits in superposition, however, can be in all of those 16 combinations at once. This number grows exponentially with each extra qubit.",
+      "title": "Superposition lets qubits hold exponentially many combinations at once"
+    },
+    {
+      "draw": {
+        "example": {
+          "bars": [
+            {
+              "label": "Normal computer",
+              "text": "1,000,000",
+              "value": 1000000
+            },
+            {
+              "label": "Quantum computer",
+              "text": "1,000",
+              "value": 1000
+            }
+          ],
+          "form": "bars",
+          "unit": "tests"
+        }
+      },
+      "example": {
+        "setup": "A database has 1,000,000 entries. Compare the tests a normal computer may need with a quantum algorithm needing the square root of that.",
+        "steps": [
+          "A normal computer may have to test every entry: 1,000,000 tests.",
+          "The quantum algorithm needs the square root of 1,000,000.",
+          "The square root of 1,000,000 is 1,000.",
+          "That is 1,000 times fewer tests, a huge difference."
+        ]
+      },
+      "from": {
+        "kind": "captions",
+        "label": "5:09 in Quantum Computers Explained – Limits of Human Technology",
+        "t": 309,
+        "videoId": "JhHMJCUmq28"
+      },
+      "intro": [
+        "Quantum computers will probably not replace home computers, but in some areas they are far better. Searching a database is one. A normal computer may test every entry, while a quantum algorithm needs only the square root of that time. Breaking encryption and simulating quantum physics are other uses."
+      ],
+      "passage": "so you may have to double check and try again. But by cleverly exploiting superposition and entanglement, this can be exponentially more efficient than would ever be possible on a normal computer. So, while quantum computers will not probably not replace our home computers, in some areas, they are vastly superior. One of them is database searching. To find something in a database, a normal computer may have to test every single one of its entries. Quantum computers algorithms need only the square root of that time, which for large databases, is a huge difference The most famous use of quantum computers is ruining IT security. Right now, your browsing, email, and banking data is being kept secure by an encryption system",
+      "quote": "To find something in a database, a normal computer may have to test every single one of its entries. Quantum computers algorithms need only the square root of that time, which for large databases, is a huge difference",
+      "title": "Quantum computers excel at specific jobs like database search"
+    }
+  ],
+  "problems": [],
+  "title": "How Quantum Computers Work and Why"
+}

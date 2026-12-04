@@ -1,0 +1,23 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+video	1 intro	0	0	0	2	2	2	6	No drawing
+video	1 example	1	1	0	2	2	2	8	Short vs tall bar shows leak; 14 nm and 500x not drawn
+video	2 intro	0	0	0	2	2	2	6	No drawing
+video	2 example	0	1	1	2	2	2	8	Numbered text rows, stages in sequence; words carry it
+video	3 intro	0	0	0	2	2	2	6	No drawing
+video	3 example	2	2	1	2	2	2	11	Bars 1 vs 16 to scale; million not drawn
+video	4 intro	0	0	0	2	2	2	6	No drawing
+video	4 example	2	2	2	2	2	2	12	Bars 1,000,000 vs 1,000 to scale
+idea	1 intro	0	0	0	2	2	2	6	No drawing
+idea	1 example	0	0	0	2	2	2	6	Table with digits in cells, not a shape; text in cells
+idea	2 intro	0	0	0	2	2	2	6	No drawing
+idea	2 example	0	0	0	1	2	2	5	Table of words in cells; superposition tight in cell
+idea	3 intro	0	0	0	2	2	2	6	No drawing
+idea	3 example	0	1	1	1	2	2	7	Numbered text rows; right column loose, words only
+interest	1 intro	0	0	0	2	2	2	6	No drawing
+interest	1 example	2	2	2	2	2	2	12	Bars to scale, equal $100 steps visible
+interest	2 intro	1	1	2	2	2	2	10	Two bars 1300 vs 1331 to scale; mechanism only in a label
+interest	2 example	2	2	2	2	2	2	12	Bars to scale, growing steps
+interest	3 intro	2	2	1	2	1	2	10	Line chart; compound kinked, few axis numbers, small grey labels
+interest	3 example	2	2	2	2	2	2	12	Four bars to scale
+interest	4 intro	0	0	0	2	2	2	6	No drawing
+interest	4 example	2	2	2	2	2	2	12	Bars to scale: 7.2, 12, 24 years

@@ -1,0 +1,123 @@
+{
+  "ms": 9611,
+  "points": [
+    {
+      "draw": {
+        "example": {
+          "bars": [
+            {
+              "label": "Bit values",
+              "text": "2",
+              "value": 2
+            },
+            {
+              "label": "Qubit values",
+              "text": "2",
+              "value": 2
+            }
+          ],
+          "form": "bars",
+          "unit": "values"
+        },
+        "intro": {
+          "cells": [
+            "0",
+            "1"
+          ],
+          "cols": 2,
+          "form": "grid",
+          "label": "A bit: one of two values",
+          "on": [
+            0
+          ],
+          "rows": 1
+        }
+      },
+      "example": {
+        "setup": "A normal computer stores one bit and a quantum computer stores one qubit. Each is set to one of its two values, which we call 0 and 1. How many values can each be set to?",
+        "steps": [
+          "The bit is set to either 0 or 1, so it has two possible values.",
+          "The qubit can also be set to one of two values, 0 or 1.",
+          "So both have two values, and both are units of information."
+        ]
+      },
+      "from": {
+        "kind": "captions",
+        "label": "2:15 in Quantum Computers Explained – Limits of Human Technology",
+        "t": 135,
+        "videoId": "JhHMJCUmq28"
+      },
+      "idea": "n17f7y4mdz0h5a3hpvbe5her318kayft",
+      "intro": [
+        "A bit is the smallest unit of information in a normal computer. It is set to one of two values, 0 or 1. A qubit, the quantum computer's version, can also be set to one of two values. This shared starting point lets us compare the two."
+      ],
+      "passage": "and 500 times smaller than a red blood cell. As transistors are shrinking to the size of only a few atoms, electrons may just transfer themselves to the other side of a blocked passage via a process called Quantum Tunneling. In the quantum realm, physics works quite differently from the predictable ways we're used to, and traditional computers just stop making sense. We are approaching a real physical barrier for our technological progress. To solve this problem, scientists are trying to use these unusual quantum properties to their advantage by building quantum computers. In normal computers, bits are the smallest unit of information. Quantum computers use qubits which can also be set to one of two values.",
+      "quote": "In normal computers, bits are the smallest unit of information. Quantum computers use qubits which can also be set to one of two values.",
+      "title": "A bit and a qubit both hold one of two values"
+    },
+    {
+      "draw": {
+        "example": {
+          "form": "table",
+          "head": [
+            "Gate",
+            "Input",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Normal",
+              "1 and 0",
+              "One definite"
+            ],
+            [
+              "Quantum",
+              "Superposition",
+              "Superposition"
+            ]
+          ]
+        },
+        "intro": {
+          "cells": [
+            "0",
+            "1"
+          ],
+          "cols": 2,
+          "form": "grid",
+          "label": "A qubit: both marked",
+          "on": [
+            0,
+            1
+          ],
+          "rows": 1
+        }
+      },
+      "example": {
+        "setup": "A normal logic gate receives inputs 1 and 0. A quantum gate receives a qubit in a superposition. What kind of output does each give?",
+        "steps": [
+          "The normal gate gets a simple set of inputs, 1 and 0.",
+          "It produces one definite output, a single value.",
+          "The quantum gate gets a superposition and rotates its probabilities.",
+          "It produces another superposition as output, not one definite value."
+        ]
+      },
+      "from": {
+        "kind": "captions",
+        "label": "4:26 in Quantum Computers Explained – Limits of Human Technology",
+        "t": 266,
+        "videoId": "JhHMJCUmq28"
+      },
+      "idea": "n17f7y4mdz0h5a3hpvbe5her318kayft",
+      "intro": [
+        "A normal logic gate takes simple inputs and gives one definite output. A quantum gate works on superpositions instead: it rotates probabilities and returns another superposition. This is the key difference between a qubit and a bit, because a qubit is not limited to one definite value while it is being processed."
+      ],
+      "passage": "without having to look. Qubit Manipulation is a mind bender as well. A normal logic gate gets a simple set of inputs and produces one definite output. A quantum gate manipulates an input of superpositions, rotates probabilities, and produces another superposition as its output. So a quantum computer sets up some qubits, applies quantum gates to entangle them and manipulate probabilities, then finally measures the outcome, collapsing superpositions to an actual sequence of 0s and 1s. What this means is that you get the entire lot of calculations that are possible with your setup, all done at the same time. Ultimately, you can only measure one of the results and it'll only probably be the one you want,",
+      "quote": "A normal logic gate gets a simple set of inputs and produces one definite output. A quantum gate manipulates an input of superpositions, rotates probabilities, and produces another superposition as its output.",
+      "title": "Qubits work with superpositions, bits with definite values"
+    }
+  ],
+  "problems": [
+    "point 3: the quote is not in P4 word for word"
+  ],
+  "title": "Qubits Versus Classical Bits"
+}

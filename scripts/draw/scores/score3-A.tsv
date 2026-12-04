@@ -1,0 +1,21 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+video	1 intro	1	2	2	2	1	2	10	0 to 7000 nm line; transistor dot sits at zero, card labels small
+video	1 example	2	2	1	2	2	2	11	1 vs 500 bars; sliver, not to scale; tunneling steps undrawn
+video	2 intro	1	1	2	2	2	2	10	bit one cell vs qubit both filled; shape carries it loosely
+video	2 example	0	1	2	2	2	2	9	three circled sentences with arrows; restates text
+video	3 intro	2	2	2	2	1	2	11	1 dot vs 16 dots in rows; card labels small
+video	3 example	2	2	1	2	2	2	11	1 vs 16 bars to scale; twenty qubits million not drawn
+video	4 intro	0	0	0	2	2	2	6	No drawing
+video	4 example	2	2	2	2	2	2	12	1,000,000 vs 1,000 bars; sliver reads clearly
+idea	1 intro	1	1	2	2	2	0	8	0/1 cells; caption restates title
+idea	1 example	0	1	1	2	2	2	8	two equal bars of 2; restates words, shows nothing
+idea	2 intro	1	1	2	2	2	2	10	two cells both filled; no real quantity
+idea	2 example	0	1	2	2	2	2	9	gate table of words restating text
+interest	1 intro	2	2	2	2	2	2	12	1,000 to 1,100 bars to scale with interest labeled
+interest	1 example	2	2	2	2	2	2	12	four bars 1,000 to 1,300 scaled from zero
+interest	2 intro	2	2	2	2	2	2	12	interest bars 100,110,121 proportional
+interest	2 example	2	2	1	2	2	2	11	four scaled bars; the 31 dollar extra not shown
+interest	3 intro	2	1	2	2	1	2	10	line chart; compound is kinked not curved; axis labels small
+interest	3 example	2	2	2	2	2	2	12	4,000 vs 17,449 bars to scale
+interest	4 intro	2	2	2	2	2	2	12	7.2, 12, 24 year bars proportional
+interest	4 example	2	2	2	2	2	2	12	12 vs 24 year bars show doubling

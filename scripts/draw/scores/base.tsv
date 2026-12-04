@@ -1,0 +1,23 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+video	1 intro	0	1	0	2	1	2	6	Three boxes and arrows restating sentences; 14 nm not drawn
+video	1 example	0	1	0	2	1	2	6	Vertical box chain repeating the four steps; no thickness shown
+video	2 intro	0	1	0	2	1	2	6	Qubit, measure, collapse as boxes; proportions not drawn
+video	2 example	0	1	0	2	1	2	6	Photon flow in boxes; polarization 0 and 1 not drawn
+video	3 intro	0	0	0	2	1	0	3	Only a video timestamp and title box; card shows no drawing
+video	3 example	0	0	0	1	1	2	4	16 vs 1 as words; arrow label crowds line; box wraps oddly
+video	4 intro	0	0	0	2	1	0	3	Only a video timestamp and title boxes
+video	4 example	1	0	0	2	1	2	6	Fan-out of 1,000 vs 1,000,000 as words, not lengths
+idea	1 intro	0	0	2	2	1	2	7	Two ovals into a box; sentences in shapes
+idea	1 example	0	0	1	2	1	2	6	Converging boxes restate the text; bit value only as words
+idea	2 intro	1	1	2	1	1	2	8	Two rows contrast definite vs superposition; labels sit inside arrows
+idea	2 example	0	1	2	1	1	2	7	Sequence fits but text is tiny and touches box edges
+idea	3 intro	0	0	0	1	1	2	4	Two boxes with much faster label; no sizes drawn
+idea	3 example	1	0	0	2	1	2	6	Tree of two results; 1,000 vs 1,000,000 not scaled
+interest	1 intro	0	1	2	1	1	2	7	Chain with labels inside arrows; card text tiny
+interest	1 example	0	1	0	1	1	2	5	Money chain in words; x3 label struck by arrow
+interest	2 intro	0	1	2	0	1	2	6	Loop labels struck through by arrows; boxes restate text
+interest	2 example	0	1	0	0	1	2	4	Balances as text; plus-amount labels struck by arrows
+interest	3 intro	0	0	2	2	1	2	7	Straight line and curve only named, not drawn
+interest	3 example	0	0	0	0	1	2	3	Dollar figures in boxes; labels struck, dangling arrow
+interest	4 intro	0	0	2	2	1	2	7	Boxes restating more often gives more
+interest	4 example	0	0	0	0	1	2	3	Amounts as words; about 2.21 label struck by arrow

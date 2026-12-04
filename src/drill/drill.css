@@ -1,0 +1,46 @@
+.d-drill{display:flex;gap:20px;align-items:flex-start;padding:24px;max-width:860px;margin:0 auto}
+.d-drill.d-with-scratch{max-width:none}
+.d-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.d-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.d-head-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.d-head-actions,.d-actions,.d-options{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.d-title{font-size:20px;font-weight:600;text-wrap:balance}
+.d-eyebrow{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.d-note{color:var(--muted)}
+.d-card{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);max-width:68ch}
+.d-rule.d-now{border-color:color-mix(in oklch,var(--now) 45%,var(--line));background:color-mix(in oklch,var(--now) 8%,transparent)}
+.d-warn{border-color:color-mix(in oklch,var(--danger) 40%,var(--line));background:color-mix(in oklch,var(--danger) 7%,transparent)}
+.d-ok-card,.d-graded.d-right{border-color:color-mix(in oklch,var(--ok) 45%,var(--line));background:color-mix(in oklch,var(--ok) 8%,transparent)}
+.d-graded.d-wrong,.d-graded.d-error{border-color:color-mix(in oklch,var(--danger) 45%,var(--line))}
+.d-graded h3{font-size:16px}
+.d-q{font-size:18px;text-wrap:pretty}
+.d-subject{font-size:16px;font-weight:600;text-wrap:balance}
+.d-side{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.d-ok{color:var(--ok);font-weight:600}
+.d-bad{color:var(--danger);font-weight:600}
+.d-right{border-color:var(--ok)}
+.d-points{display:flex;flex-direction:column;gap:4px}
+.d-reteach{display:flex;flex-direction:column;gap:10px}
+.d-field{display:flex;flex-direction:column;gap:6px}
+.d-field label,.d-confidence span{font-size:13px;color:var(--muted)}
+.d-field textarea{font:inherit;font-size:16px;color:var(--text);background:var(--side);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:8px 10px;resize:vertical}
+.d-extras{display:flex;flex-direction:column;gap:10px}
+.d-confidence{display:flex;flex-direction:column;gap:4px;max-width:320px}
+.d-bars{display:flex;flex-direction:column;gap:4px;max-width:68ch}
+.d-bar{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.d-bar progress{width:100%;height:6px;accent-color:var(--now)}
+.d-media{display:block;max-width:100%;height:auto;border-radius:var(--r)}
+/* the scratch pad stands beside the lesson, never over it: the lesson keeps a readable column and the pad takes the rest.
+   (proto.css drops the task list while it is open, so there is room for both) */
+.d-scratch{position:sticky;top:16px;flex:1 1 320px;min-width:280px;max-width:640px;height:min(calc(100dvh - 120px),720px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--side)}
+.d-drill.d-with-scratch .d-main{flex:0 1 68ch}
+.d-scratch-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-bottom:1px solid var(--line)}
+.d-scratch-acts{display:flex;gap:6px}
+.d-scratch-canvas{flex:1;min-height:0;width:100%;touch-action:none;cursor:crosshair;color:var(--text);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.d-scratch-hint{position:absolute;inset:50% 0 auto;margin:0;text-align:center;color:var(--faint);pointer-events:none}
+@media (max-width:900px){.d-drill.d-with-scratch{flex-direction:column}.d-drill.d-with-scratch .d-main{flex:none;width:100%}.d-scratch{position:static;flex:none;width:100%;max-width:none;height:360px}}
+/* the head's two helpers are secondary: the step below holds the one thing to do next */
+.d-quiet{background:none;border-color:var(--line);color:var(--muted)}
+.d-quiet[aria-pressed=true]{background:var(--raise);color:var(--text)}
+@media (hover:hover){.d-quiet:not(:disabled):hover{color:var(--text);border-color:var(--line-strong)}}
+

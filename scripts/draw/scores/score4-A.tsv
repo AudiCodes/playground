@@ -1,0 +1,21 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+video	1 intro	1	2	2	2	1	2	10	0 to 7000 nm line; card labels small; transistor dot at zero
+video	1 example	2	2	1	2	2	2	11	1 vs 500 bars; sliver, not to scale; tunneling undrawn
+video	2 intro	2	2	2	2	2	2	12	Bit one cell vs qubit both cells, clear grid
+video	2 example	0	1	2	2	2	2	9	Three numbered steps with arrows restate the sentences
+video	3 intro	2	2	2	2	1	2	11	1 dot vs 16 dots; card labels and 16 small
+video	3 example	2	2	1	2	2	2	11	1 vs 16 bars to scale; twenty qubits not drawn
+video	4 intro	0	0	0	2	2	2	6	No drawing
+video	4 example	2	2	1	2	2	2	11	Bars 1,000,000 vs 1,000 not to scale, sliver
+idea	1 intro	1	1	2	2	2	0	8	Only bit cells shown; caption repeats step title
+idea	1 example	2	2	2	2	2	2	12	Equal bars of 2 carry the point
+idea	2 intro	1	1	2	2	2	2	10	Two filled cells only; no contrast with bit
+idea	2 example	1	1	2	2	2	2	10	Table of words; layout fits comparison
+interest	1 intro	2	2	2	2	2	2	12	Before/after bars to scale; label clear of arrow
+interest	1 example	2	2	2	2	2	2	12	Four bars growing by 100 each, to scale
+interest	2 intro	2	2	2	2	2	2	12	Three interest bars 100, 110, 121 to scale
+interest	2 example	2	2	2	2	2	2	12	Four bars to scale; extra 31 not marked
+interest	3 intro	2	1	1	2	1	2	9	Compound line kinked, not smooth
+interest	3 example	2	2	2	2	2	2	12	4,000 vs 17,449 bars to scale
+interest	4 intro	2	2	2	2	2	2	12	7.2, 12, 24 year bars to scale
+interest	4 example	2	2	2	2	2	2	12	12 vs 24 bars to scale

@@ -1,0 +1,13 @@
+/* The walk-through: the whole window, one column, the app's own lesson card and test page inside it. */
+.w-page{position:fixed;inset:0;z-index:var(--z-drawer);overflow-y:auto;background:var(--bg);color:var(--text)}
+.w-col{width:min(640px,100%);margin-inline:auto;padding:clamp(20px,6vh,56px) 20px 64px;display:flex;flex-direction:column;gap:20px}
+.w-top{display:flex;align-items:center;gap:12px}
+.w-say{flex:1;margin:0;display:flex;align-items:baseline;gap:10px;font-size:15px;line-height:1.45;text-wrap:pretty}
+.w-n{flex:none;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--faint);font-variant-numeric:tabular-nums}
+.w-skip{flex:none;color:var(--muted)}
+/* the lesson card stands alone here, not docked on a chat box: closed on every side, and as tall as it needs */
+.w-lesson .p-need{max-height:none;border-block-end:1px solid var(--line-strong);border-radius:16px;padding-block-end:12px}
+.w-lesson .p-need>.p-need-in{overflow:visible}
+/* the test page's column is this one */
+.w-test{display:flex;flex-direction:column;gap:18px}
+.w-page:focus{outline:none}

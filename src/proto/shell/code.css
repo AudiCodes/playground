@@ -1,0 +1,37 @@
+/* The Code panel: files and editor on top, a real terminal below. Dark like a terminal whatever the app theme. */
+.cd{--cd-bg:#1b1b1b;--cd-side:#161616;--cd-line:#2c2c2c;--cd-text:#e3e3e3;--cd-dim:#8a8a8a;
+  --cd-kw:#c792ea;--cd-str:#c3e88d;--cd-com:#7a7f86;--cd-num:#f78c6c;--cd-fn:#82aaff;--cd-def:#ffcb6b;
+  flex:1;min-height:0;display:flex;flex-direction:column;background:var(--cd-bg);color:var(--cd-text);font-size:12.5px}
+.cd-top{display:flex;min-height:0;flex-shrink:0;flex-grow:0}
+.cd-files{width:168px;flex-shrink:0;overflow:auto;background:var(--cd-side);border-right:1px solid var(--cd-line)}
+.cd-files ul{list-style:none;margin:0;padding:2px 0 8px}
+.cd-files-head{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:6px 8px;color:var(--cd-dim);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.cd-link{background:none;border:0;color:var(--cd-dim);font:inherit;text-transform:none;letter-spacing:0;cursor:pointer;padding:0}
+.cd-link:hover{color:var(--cd-text)}
+.cd-dir,.cd-file{display:block;width:100%;text-align:left;padding-block:3px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:inherit}
+.cd-dir{color:var(--cd-dim)}
+.cd-file{background:none;border:0;color:var(--cd-text);cursor:pointer}
+.cd-file:hover{background:#242424}
+.cd-file[aria-current]{background:#2d2f33}
+.cd-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.cd-tab{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-bottom:1px solid var(--cd-line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;flex-shrink:0}
+.cd-dot{width:7px;height:7px;border-radius:50%;background:var(--cd-text);flex-shrink:0}
+.cd-saved{color:var(--cd-dim);font-family:inherit;font-size:11px}
+.cd-err{margin:6px 10px}
+.cd-editor{flex:1;min-height:0;overflow:hidden}
+.cd-editor .cm-editor{height:100%;background:var(--cd-bg);color:var(--cd-text);font-size:13px}
+.cd-editor .cm-scroller{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.55}
+.cd-editor .cm-gutters{background:var(--cd-bg);color:#5c5c5c;border-right:0}
+.cd-editor .cm-activeLine{background:#222}
+.cd-editor .cm-activeLineGutter{background:#222;color:var(--cd-dim)}
+.cd-editor .cm-content{caret-color:var(--cd-text)}
+.cd-editor .cm-cursor{border-left-color:var(--cd-text)}
+.cd-editor .cm-selectionBackground,.cd-editor .cm-focused .cm-selectionBackground{background:#3a3d41 !important}
+.cd-editor .cm-focused{outline:none}
+.cd-gutter{height:6px;flex-shrink:0;cursor:row-resize;background:var(--cd-line);border-block:2px solid var(--cd-bg)}
+.cd-bottom{flex:1;min-height:0;display:flex;background:#141414}
+.cd-term-wrap{position:relative;flex:1;min-height:0;display:flex}
+.cd-term{flex:1;min-height:0;padding:6px 0 0 8px}
+.cd-term-new{position:absolute;right:10px;top:8px}
+.cd-read{flex:1;min-height:0;display:flex;flex-direction:column}
+.cd-read-body{flex:1;min-height:0;overflow:auto;padding:4px 18px 24px}

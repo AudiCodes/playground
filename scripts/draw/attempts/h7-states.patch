@@ -1,0 +1,155 @@
+diff --git a/convex/memory/figures.ts b/convex/memory/figures.ts
+index 9bd6f96..682ddf1 100644
+--- a/convex/memory/figures.ts
++++ b/convex/memory/figures.ts
+@@ -4,6 +4,7 @@
+ import type {SketchSpec} from '../../local/sketch-spec.mjs';
+ 
+ export type Bar = {label: string; value: number; text?: string};
++export type Panel = {label: string; rows: number; cols: number; cells?: string[]; on?: number[]; by?: string};
+ export type Figure =
+   /** quantities side by side on one scale */
+   | {form: 'bars'; bars: Bar[]; unit?: string}
+@@ -19,10 +20,12 @@ export type Figure =
+   | {form: 'grid'; rows: number; cols: number; cells?: string[]; on?: number[]; label?: string}
+   /** how one amount moves with another: axes and one to three curves through given points */
+   | {form: 'curve'; x: string; y: string; curves: {label: string; points: [number, number][]}[]}
++  /** one small system in two or three states side by side (bits, switches, cells), what changed it on each arrow */
++  | {form: 'states'; panels: Panel[]}
+   /** a few facts in rows and columns */
+   | {form: 'table'; head: string[]; rows: string[][]};
+ export type FigureForm = Figure['form'];
+-export const FORMS: readonly FigureForm[] = ['bars', 'count', 'line', 'change', 'steps', 'grid', 'curve', 'table'];
++export const FORMS: readonly FigureForm[] = ['bars', 'count', 'line', 'change', 'steps', 'grid', 'curve', 'states', 'table'];
+ 
+ /** A label's longest length. Longer ones are cut, never wrapped past their place. */
+ export const LABEL = 32;
+@@ -32,6 +35,14 @@ const arr = (v: unknown) => (Array.isArray(v) ? v : []);
+ const obj = (v: unknown) => (v && typeof v === 'object' ? v as Record<string, unknown> : {});
+ const opt = (k: string, v: unknown) => (v === undefined || v === '' ? {} : {[k]: v});
+ 
++/** A grid's shape and what is in it: at most `max` by `max` cells, cell text at most 6 characters, marked cells by index. */
++function cellsOf(o: Record<string, unknown>, max: number): {rows: number; cols: number; cells?: string[]; on?: number[]} | null {
++  const rows = Math.round(num(o.rows) ?? 0), cols = Math.round(num(o.cols) ?? 0);
++  if (rows < 1 || cols < 1 || rows > max || cols > max || rows * cols < 2) return null;
++  const cells = arr(o.cells).map(c => lab(c).slice(0, 6)).slice(0, rows * cols), on = arr(o.on).map(num).filter((i): i is number => i !== undefined && Number.isInteger(i) && i >= 0 && i < rows * cols);
++  return {rows, cols, ...(cells.some(Boolean) && {cells}), ...(on.length && {on: [...new Set(on)]})};
++}
++
+ /** The writer's picture as a figure the layout can trust, or null when it is not one. */
+ export function parseFigure(input: unknown): Figure | null {
+   const o = obj(input);
+@@ -63,10 +74,12 @@ export function parseFigure(input: unknown): Figure | null {
+       return steps.length >= 2 ? {form: 'steps', steps} : null;
+     }
+     case 'grid': {
+-      const rows = Math.round(num(o.rows) ?? 0), cols = Math.round(num(o.cols) ?? 0);
+-      if (rows < 1 || cols < 1 || rows > 8 || cols > 8 || rows * cols < 2) return null;
+-      const cells = arr(o.cells).map(c => lab(c).slice(0, 6)).slice(0, rows * cols), on = arr(o.on).map(num).filter((i): i is number => i !== undefined && Number.isInteger(i) && i >= 0 && i < rows * cols);
+-      return {form: 'grid', rows, cols, ...(cells.some(Boolean) && {cells}), ...(on.length && {on: [...new Set(on)]}), ...opt('label', lab(o.label))};
++      const g = cellsOf(o, 8);
++      return g ? {form: 'grid', ...g, ...opt('label', lab(o.label))} : null;
++    }
++    case 'states': {
++      const panels = arr(o.panels).map(obj).map(q => { const g = cellsOf(q, 4); return g && lab(q.label) ? {label: lab(q.label), ...g, ...opt('by', lab(q.by))} as Panel : null; }).filter((q): q is Panel => !!q).slice(0, 3);
++      return panels.length >= 2 ? {form: 'states', panels} : null;
+     }
+     case 'curve': {
+       const curves = arr(o.curves).map(obj).map(c => ({label: lab(c.label), points: arr(c.points).map(p => arr(p).map(num)).filter((p): p is [number, number] => p.length === 2 && p[0] !== undefined && p[1] !== undefined).slice(0, 40)}))
+diff --git a/prompts/lesson-write.md b/prompts/lesson-write.md
+index a1600b7..eba4655 100644
+--- a/prompts/lesson-write.md
++++ b/prompts/lesson-write.md
+@@ -17,6 +17,7 @@ Write {{count}} points. {{order}} Each point is one thing to learn, and the poin
+    - a process or a run of steps: {"form": "steps", "steps": [{"label", "value", "text"}]}. Two to six in order; give each a value when the steps are amounts, and they are drawn to scale.
+    - every combination, slot or case: {"form": "grid", "rows", "cols", "cells": ["short text per cell, row by row"], "on": [indices of cells to mark], "label"}. At most 8 by 8; cell text at most 6 characters.
+    - how one amount moves with another: {"form": "curve", "x": "axis name", "y": "axis name", "curves": [{"label", "points": [[x, y], ...]}]}. One to three curves with real points from the step (at least three points each), so a straight line and a bending one can be told apart.
++   - one small system before and after something happens to it (bits set, a qubit measured, a switch leaking): {"form": "states", "panels": [{"label", "rows", "cols", "cells", "on", "by"}]}. Two or three small grids side by side, each at most 4 by 4, its cells marked to show the state; "by" on a later panel is what changed it, written on the arrow into it.
+    - a few facts side by side: {"form": "table", "head": ["column", ...], "rows": [["cell", ...]]}. Two to four columns, up to six rows.
+    Use the numbers the step itself uses: the example's picture draws the example's own numbers. Never invent a value to make a bar or a curve: every value is a number the step states or works out. A table or a list of steps whose cells are only words is still words: use one only when no shape, size or position can show the point. Labels are a few words, at most 24 characters, never a sentence. Never draw where the point comes from, a time in the source, or the point's title. Use null when no form shows the step better than its words (a definition with nothing to count, place, compare or order): no picture is better than a picture of words.
+ 7. "idea": when the point teaches one of the learner's saved ideas listed below, that idea's id; otherwise leave it out.
+diff --git a/src/proto/shell/figureLayout.test.ts b/src/proto/shell/figureLayout.test.ts
+index c6ec2e3..fd2a4ba 100644
+--- a/src/proto/shell/figureLayout.test.ts
++++ b/src/proto/shell/figureLayout.test.ts
+@@ -23,6 +23,7 @@ const figures: unknown[] = [
+   {form: 'steps', steps: [{label: long}, {label: 'Measure: each qubit collapses to 0 or 1'}]},
+   {form: 'grid', rows: 4, cols: 8, label: long, cells: Array.from({length: 32}, (_, i) => i.toString(2).padStart(5, '0')), on: [3]},
+   {form: 'curve', x: 'years', y: 'dollars', curves: [{label: long, points: [[0, 1000], [30, 17449]]}, {label: 'Simple', points: [[0, 1000], [30, 17000]]}, {label: 'Flat', points: [[0, 1000], [30, 16900]]}]},
++  {form: 'states', panels: [{label: long, rows: 1, cols: 2, cells: ['0', '1'], on: [0]}, {label: 'Qubit: both until measured', rows: 1, cols: 2, cells: ['0', '1'], on: [0, 1], by: long}, {label: 'Measured', rows: 2, cols: 4, on: [3], by: 'measure'}]},
+   {form: 'table', head: ['How often', long], rows: [['Once a year', '$1,100'], [long, '$1,104.71']]},
+ ];
+ 
+diff --git a/src/proto/shell/lesson/figureLayout.ts b/src/proto/shell/lesson/figureLayout.ts
+index 3e78407..1805e29 100644
+--- a/src/proto/shell/lesson/figureLayout.ts
++++ b/src/proto/shell/lesson/figureLayout.ts
+@@ -161,21 +161,51 @@ function steps(c: Ctx, f: Extract<Figure, {form: 'steps'}>, y0: number) {
+   return y - y0 - GAP * 2;
+ }
+ 
+-function grid(c: Ctx, f: Extract<Figure, {form: 'grid'}>, y0: number) {
+-  let y = y0;
+-  if (f.label) { const t = wrap(c, f.label, FIG_W); text(c, t, FIG_W / 2, y, 'center'); y += t.h + GAP; }
+-  const S = Math.min(64, Math.floor(FIG_W / f.cols)), x0 = (FIG_W - S * f.cols) / 2, on = new Set(f.on ?? []);
+-  for (let r = 0; r < f.rows; r++) for (let k = 0; k < f.cols; k++) {
+-    const i = r * f.cols + k;
++/** Cells of side S from (x0, y), marked ones filled. Returns the height. */
++function cells(c: Ctx, g: {rows: number; cols: number; cells?: string[]; on?: number[]}, x0: number, y: number, S: number) {
++  const on = new Set(g.on ?? []);
++  for (let r = 0; r < g.rows; r++) for (let k = 0; k < g.cols; k++) {
++    const i = r * g.cols + k;
+     shape(c, 'rectangle', x0 + k * S, y + r * S, S, S, on.has(i) ? HUES[0] : {stroke: FAINT, fill: 'transparent'}, false);
+-    const s = f.cells?.[i];
++    const s = g.cells?.[i];
+     if (s) {
+       let size = SMALL;
+       while (size > 10 && c.measure(s, size) > S - 8) size--;
+       text(c, wrap(c, s, 999, size), x0 + k * S + S / 2, y + r * S + (S - size * LH) / 2, 'center');
+     }
+   }
+-  return y + f.rows * S - y0;
++  return g.rows * S;
++}
++
++function grid(c: Ctx, f: Extract<Figure, {form: 'grid'}>, y0: number) {
++  let y = y0;
++  if (f.label) { const t = wrap(c, f.label, FIG_W); text(c, t, FIG_W / 2, y, 'center'); y += t.h + GAP; }
++  const S = Math.min(64, Math.floor(FIG_W / f.cols));
++  return y + cells(c, f, (FIG_W - S * f.cols) / 2, y, S) - y0;
++}
++
++/** Two or three small grids side by side, each named under it, an arrow into each later one with what changed it. */
++function states(c: Ctx, f: Extract<Figure, {form: 'states'}>, y0: number) {
++  // (an arrow is as long as the longest word written on it needs, so a word never runs into the cells beside it)
++  const words = f.panels.flatMap(q => (q.by ?? '').split(' ').filter(Boolean)), n = f.panels.length;
++  const AR = Math.min(170, Math.max(n === 2 ? 120 : 70, ...words.map(w => c.measure(w, SMALL) + 20))), colW = (FIG_W - AR * (n - 1)) / n;
++  const S = Math.min(48, ...f.panels.map(q => Math.floor((colW - 8) / q.cols)));
++  const byT = f.panels.map(q => (q.by ? wrap(c, q.by, AR - 8, SMALL) : null)), top = y0 + Math.max(0, ...byT.map(t => t?.h ?? 0)) + 8;
++  const H = Math.max(...f.panels.map(q => q.rows * S));
++  let low = top + H;
++  f.panels.forEach((q, i) => {
++    const cx = i * (colW + AR) + colW / 2, y = top + (H - q.rows * S) / 2;
++    cells(c, q, cx - q.cols * S / 2, y, S);
++    const lab = wrap(c, q.label, colW);
++    text(c, lab, cx, top + H + 10, 'center');
++    low = Math.max(low, top + H + 10 + lab.h);
++    if (i) {
++      const x1 = i * (colW + AR) - 8, x0 = x1 - AR + 16, ay = top + H / 2;
++      line(c, [[x0, ay], [x1, ay]], INK, 'arrow');
++      if (byT[i]) text(c, byT[i]!, (x0 + x1) / 2, ay - byT[i]!.h - 6, 'center');
++    }
++  });
++  return low - y0;
+ }
+ 
+ function curve(c: Ctx, f: Extract<Figure, {form: 'curve'}>, y0: number) {
+@@ -238,7 +268,7 @@ export function layoutFigure(f: Figure, measure: Measure, opts: {fontFamily: num
+   const c: Ctx = {measure, font: opts.fontFamily, tag: opts.tag ?? 'f', out: [], n: 0, left: Infinity};
+   let y = 0;
+   if (opts.title) { const t = wrap(c, opts.title, FIG_W + 200, TITLE); text(c, t, 0, 0); y = t.h + 22; }
+-  ({bars, count, line: numberLine, change, steps, grid, curve, table} as Record<Figure['form'], (c: Ctx, f: never, y: number) => number>)[f.form](c, f as never, y);
++  ({bars, count, line: numberLine, change, steps, grid, curve, states, table} as Record<Figure['form'], (c: Ctx, f: never, y: number) => number>)[f.form](c, f as never, y);
+   const ox = Math.min(c.left, ...c.out.filter(s => s.type !== 'text').map(s => s.x)), oy = Math.min(...c.out.map(s => s.y));
+   return c.out.map(s => ({...s, x: s.x - ox, y: s.y - oy, customData: BY_TUTOR}));
+ }

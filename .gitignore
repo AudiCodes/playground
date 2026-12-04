@@ -1,0 +1,8 @@
+node_modules
+dist
+.env*
+.convex
+build/test/.out
+.memdraft*
+.DS_Store
+public/pyodide/

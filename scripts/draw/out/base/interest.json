@@ -1,0 +1,387 @@
+{
+  "ms": 15107,
+  "points": [
+    {
+      "draw": {
+        "example": {
+          "direction": "right",
+          "edges": [
+            {
+              "from": "a",
+              "label": "10%",
+              "to": "b"
+            },
+            {
+              "from": "b",
+              "label": "× 3",
+              "to": "c"
+            },
+            {
+              "from": "c",
+              "label": "+ $1,000",
+              "to": "d"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a",
+              "label": "$1,000 deposit",
+              "role": "input"
+            },
+            {
+              "id": "b",
+              "label": "$100 per year",
+              "role": "process"
+            },
+            {
+              "id": "c",
+              "label": "3 years: $300 interest",
+              "role": "process"
+            },
+            {
+              "id": "d",
+              "label": "$1,300",
+              "role": "output"
+            }
+          ]
+        },
+        "intro": {
+          "direction": "right",
+          "edges": [
+            {
+              "from": "a",
+              "label": "percentage of deposit",
+              "to": "b"
+            },
+            {
+              "from": "b",
+              "label": "add up",
+              "to": "c"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Original deposit",
+              "role": "input"
+            },
+            {
+              "id": "b",
+              "label": "Same interest every year",
+              "role": "process"
+            },
+            {
+              "id": "c",
+              "label": "Deposit plus interest",
+              "role": "output"
+            }
+          ]
+        }
+      },
+      "example": {
+        "setup": "You put $1,000 in an account paying 10% simple interest. How much do you have after 3 years?",
+        "steps": [
+          "Each year the interest is 10% of the original $1,000, which is $100.",
+          "Over 3 years, the interest is 3 × $100 = $300.",
+          "Add it to the original deposit: $1,000 + $300 = $1,300."
+        ]
+      },
+      "from": {
+        "kind": "chat",
+        "label": "the chat"
+      },
+      "intro": [
+        "Interest is what a bank pays you for leaving money with it, written as a percentage of the money each year. With simple interest, the percentage is paid only on your original deposit. The amount you earn is the same every year."
+      ],
+      "passage": "Interest is what a bank pays you for leaving money with it, written as a percentage of the money each year. With simple interest the bank pays that percentage on the money you first put in, and nothing else. Put in $1,000 at 10% simple interest and you get $100 every year, so after 3 years you have $1,300.",
+      "quote": "With simple interest the bank pays that percentage on the money you first put in, and nothing else.",
+      "title": "Simple interest pays only on the money you first put in"
+    },
+    {
+      "draw": {
+        "example": {
+          "direction": "right",
+          "edges": [
+            {
+              "from": "a",
+              "label": "+$100",
+              "to": "b"
+            },
+            {
+              "from": "b",
+              "label": "+$110",
+              "to": "c"
+            },
+            {
+              "from": "c",
+              "label": "+$121",
+              "to": "d"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Start: $1,000",
+              "role": "input"
+            },
+            {
+              "id": "b",
+              "label": "Year 1: $1,100",
+              "role": "process"
+            },
+            {
+              "id": "c",
+              "label": "Year 2: $1,210",
+              "role": "process"
+            },
+            {
+              "id": "d",
+              "label": "Year 3: $1,331",
+              "role": "output"
+            }
+          ]
+        },
+        "intro": {
+          "direction": "right",
+          "edges": [
+            {
+              "from": "a",
+              "label": "percentage",
+              "to": "b"
+            },
+            {
+              "from": "b",
+              "label": "added in",
+              "to": "c"
+            },
+            {
+              "from": "c",
+              "label": "next year",
+              "to": "a"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Balance",
+              "role": "store"
+            },
+            {
+              "id": "b",
+              "label": "Interest on whole balance",
+              "role": "process"
+            },
+            {
+              "id": "c",
+              "label": "Bigger balance",
+              "role": "output"
+            }
+          ]
+        }
+      },
+      "example": {
+        "setup": "You put $1,000 in an account paying 10% compounded once a year. What do you have after each of the first 3 years?",
+        "steps": [
+          "Year one: 10% of $1,000 is $100, so you have $1,100.",
+          "Year two: 10% of $1,100 is $110, so you have $1,210.",
+          "Year three: 10% of $1,210 is $121, so you have $1,331."
+        ]
+      },
+      "from": {
+        "kind": "chat",
+        "label": "the chat"
+      },
+      "intro": [
+        "With compound interest, the percentage is paid on everything in the account, including interest already paid. Last year's interest starts earning interest of its own. This matters because the base the interest is calculated on grows each year, so the interest grows too."
+      ],
+      "passage": "Compound interest pays the percentage on everything in the account, including the interest already paid. The interest from year one starts earning interest in year two. Put in $1,000 at 10% compounded once a year: after year one you have $1,100, after year two $1,210, and after year three $1,331.",
+      "quote": "Compound interest pays the percentage on everything in the account, including the interest already paid.",
+      "title": "Compound interest earns interest on past interest"
+    },
+    {
+      "draw": {
+        "example": {
+          "direction": "right",
+          "edges": [
+            {
+              "from": "a",
+              "label": "straight line",
+              "to": "b"
+            },
+            {
+              "from": "a",
+              "label": "upward curve",
+              "to": "c"
+            },
+            {
+              "from": "c",
+              "label": "minus $4,000",
+              "to": "d"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a",
+              "label": "$1,000 for 30 years",
+              "role": "input"
+            },
+            {
+              "id": "b",
+              "label": "Simple: $4,000",
+              "role": "output"
+            },
+            {
+              "id": "c",
+              "label": "Compound: about $17,449",
+              "role": "output"
+            },
+            {
+              "id": "d",
+              "label": "Gap: about $13,449",
+              "role": "key"
+            }
+          ]
+        },
+        "intro": {
+          "direction": "right",
+          "edges": [
+            {
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Simple: same amount each year",
+              "role": "process"
+            },
+            {
+              "id": "b",
+              "label": "Straight line",
+              "role": "output"
+            },
+            {
+              "id": "c",
+              "label": "Compound: same factor each year",
+              "role": "process"
+            },
+            {
+              "id": "d",
+              "label": "Curve bends upward",
+              "role": "key"
+            }
+          ]
+        }
+      },
+      "example": {
+        "setup": "You put $1,000 at 10% for 30 years. Compare simple interest, which gives $4,000, with compound interest, which gives about $17,449.",
+        "steps": [
+          "Simple interest adds $100 a year, so 30 years gives $1,000 + $3,000 = $4,000.",
+          "Compound interest multiplies by the same factor each year, so it bends upward to about $17,449.",
+          "The gap is about $17,449 − $4,000 = $13,449, far more than after 3 years."
+        ]
+      },
+      "from": {
+        "kind": "chat",
+        "label": "the chat"
+      },
+      "intro": [
+        "The difference between the two looks small at first and then grows. Simple interest adds the same amount each year, so it grows in a straight line. Compound interest grows by the same factor each year, so its curve bends upward. Over long periods, this gap becomes very large."
+      ],
+      "passage": "The difference looks small at first and then grows. After 10 years, simple interest gives $2,000, while compound interest gives about $2,594. After 30 years, simple interest gives $4,000, while compound interest gives about $17,449. Simple interest grows in a straight line. Compound interest grows by the same factor each year, so its curve bends upward.",
+      "quote": "Simple interest grows in a straight line. Compound interest grows by the same factor each year, so its curve bends upward.",
+      "title": "Over many years, compounding pulls far ahead of simple interest"
+    },
+    {
+      "draw": {
+        "example": {
+          "direction": "right",
+          "edges": [
+            {
+              "from": "a",
+              "label": "+$2.50",
+              "to": "b"
+            },
+            {
+              "from": "b",
+              "label": "+about $2.21",
+              "to": "c"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Once a year: $1,100",
+              "role": "input"
+            },
+            {
+              "id": "b",
+              "label": "Twice a year: $1,102.50",
+              "role": "process"
+            },
+            {
+              "id": "c",
+              "label": "Monthly: about $1,104.71",
+              "role": "output"
+            }
+          ]
+        },
+        "intro": {
+          "direction": "right",
+          "edges": [
+            {
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "from": "b",
+              "to": "c"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Add interest more often",
+              "role": "input"
+            },
+            {
+              "id": "b",
+              "label": "Interest earns interest sooner",
+              "role": "process"
+            },
+            {
+              "id": "c",
+              "label": "More money, smaller extra gains",
+              "role": "key"
+            }
+          ]
+        }
+      },
+      "example": {
+        "setup": "You put $1,000 at 10% a year. Compare adding interest once, twice, or monthly for one year. Twice gives $1,102.50; monthly gives about $1,104.71.",
+        "steps": [
+          "Once a year: $1,000 becomes $1,100.",
+          "Twice a year: 5% every six months, with the second paid on the first too, gives $1,102.50.",
+          "Monthly gives about $1,104.71. Going from twice to monthly adds only about $2.21, less than the first gain of $2.50 would suggest per step."
+        ]
+      },
+      "from": {
+        "kind": "chat",
+        "label": "the chat"
+      },
+      "intro": [
+        "How often interest is added also matters. If interest is added twice a year, the bank pays half the yearly rate every six months, and the second payment also earns on the first. The more often it is added, the more you end with, but each extra increase in frequency adds less."
+      ],
+      "passage": "How often interest is added also matters. If a bank adds interest twice a year, it pays half the yearly rate every six months, and the second half-year's interest is paid on the first half-year's interest too. At 10% a year compounded twice a year, $1,000 becomes $1,102.50 after one year instead of $1,100. Adding it every month gives about $1,104.71. The more often interest is added, the more you end with, but the gain from adding it more often gets smaller each time.",
+      "quote": "At 10% a year compounded twice a year, $1,000 becomes $1,102.50 after one year instead of $1,100.",
+      "title": "Adding interest more often gives more, with shrinking gains"
+    }
+  ],
+  "problems": [],
+  "title": "How Compound Interest Grows Money"
+}

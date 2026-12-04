@@ -1,0 +1,64 @@
+/* The Graph as an outline and a picture (GraphOutline.tsx), after the round 5 prototype he picked */
+.go-page{flex:1;min-height:0;display:flex;flex-direction:column;container-type:inline-size}
+.go-head{display:flex;align-items:center;gap:8px 14px;padding:14px clamp(16px,3vw,28px);flex-wrap:wrap}
+.go-head h1{font:600 22px/1.2 var(--sans);letter-spacing:-.01em}
+.go-head-end{margin-inline-start:auto;display:flex;align-items:center}
+.go-count{flex:none;font:400 13px var(--sans);color:var(--faint);font-variant-numeric:tabular-nums}
+.go-quiet{font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.go-wait{padding:24px clamp(16px,3vw,28px)}
+.go-empty{display:flex;flex-direction:column;gap:6px;max-width:52ch;padding:32px clamp(16px,3vw,28px)}
+.go-empty>p:first-child{font:500 16px var(--sans);color:var(--text)}
+.go-body{flex:1;min-height:0;display:flex}
+.go-main{flex:1;min-width:0;min-height:0;overflow:auto;padding:4px clamp(16px,3vw,28px) 96px;container-type:inline-size}
+.go-both{display:grid;grid-template-columns:minmax(240px,min(440px,52%)) minmax(0,1fr);gap:28px;align-items:start}
+@container (max-width:520px){.go-both{grid-template-columns:minmax(0,1fr)}}
+.go-dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%}
+
+.go-outline{display:flex;flex-direction:column;gap:22px;min-width:0}
+.go-source{display:flex;align-items:center;gap:8px;padding-block:6px;font:600 15px/1.35 var(--sans);position:sticky;top:-4px;z-index:1;background:var(--bg)}
+.go-source-title{min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;text-wrap:pretty}
+.go-source .go-count{margin-inline-start:auto}
+.go-source-title:focus-visible,.go-idea-name:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+@media (hover:hover){.go-source-title:hover,.go-idea-name:hover{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:.2em}}
+.go-idea{margin-inline-start:4px;padding:4px 0 6px 14px;border-inline-start:1px solid var(--line);transition:border-color 150ms ease-out}
+.go-idea[data-picked]{border-inline-start-color:var(--accent)}
+.go-idea-name{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;padding:2px 0;border:0;background:none;color:var(--text);font:600 14px/1.45 var(--sans);text-align:start;cursor:pointer}
+.go-also{margin:2px 0 0 18px;font-size:13px;color:var(--faint)}
+.go-also button{padding:0;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--faint) 60%,transparent);text-underline-offset:.2em}
+
+.go-pic-scroll{position:sticky;top:0;min-width:0;max-height:calc(100dvh - 130px);overflow:auto;overscroll-behavior:contain;padding-block-end:8px}
+.go-pic{position:relative;display:flex;flex-direction:column;align-items:center;gap:34px;width:100%;padding:8px 4px}
+.go-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.go-line{fill:none;stroke:var(--line-strong);stroke-width:1.25}
+.go-line[data-kind=needs]{stroke:var(--text);stroke-width:1.5}
+.go-line[data-kind=leads]{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.go-line[data-kind=dim]{opacity:.3}
+.go-tip{fill:var(--line-strong)}.go-tip-needs{fill:var(--text)}.go-tip-leads{fill:var(--accent)}
+.go-layer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:100%}
+.go-box{position:relative;flex:0 1 140px;width:140px;min-width:0;display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--side);transition:opacity 150ms ease-out,border-color 150ms ease-out}
+.go-box[data-on]{border-color:var(--text)}
+.go-box[data-dim]{opacity:.35}
+.go-box-head{display:flex;flex-direction:column;gap:2px;padding:0;border:0;background:none;color:var(--text);font:inherit;text-align:start;cursor:pointer;border-radius:4px}
+.go-box-head:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.go-box-from{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:11.5px;line-height:1.3;color:var(--faint);overflow-wrap:anywhere}
+.go-box-from .go-dot{align-self:center}
+.go-box-name{font:600 12.5px/1.3 var(--sans);text-wrap:balance;overflow-wrap:anywhere}
+.go-box-marks{display:flex;gap:4px;margin-block-start:4px}
+.go-key{display:flex;align-items:center;gap:8px;margin-block-start:10px;font-size:12.5px;color:var(--faint);text-wrap:pretty}
+.go-key-line{display:inline-block;width:22px;border-top:1.5px solid var(--text)}
+.go-key-line[data-kind=leads]{border-top:1.5px dashed var(--accent);margin-inline-start:10px}
+
+.go-card{flex:0 0 340px;min-height:0;overflow-y:auto;position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 20px 96px;border-inline-start:1px solid var(--line)}
+.go-card[data-empty]{padding-block-start:24px}
+.go-card-x{position:absolute;inset-block-start:8px;inset-inline-end:8px}
+.go-card-path{font-size:12.5px;color:var(--faint);padding-inline-end:32px}
+.go-card h2{font:600 17px/1.35 var(--sans);text-wrap:pretty}
+.go-card h3{margin-block-start:10px;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.go-card-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-start:4px}
+.go-link{padding:0;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--faint) 60%,transparent);text-underline-offset:.2em}
+.go-needs{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.go-needs button{display:flex;align-items:baseline;gap:8px;width:100%;padding:4px 6px;margin-inline:-6px;border:0;border-radius:var(--r-sm);background:none;color:var(--text);font:inherit;font-size:14px;text-align:start;cursor:pointer}
+.go-needs .go-count{margin-inline-start:auto}
+@media (hover:hover){.go-needs button:hover{background:var(--raise)}}
+@container (max-width:900px){.go-card{flex-basis:280px}}
+@media (prefers-reduced-motion:reduce){.go-box,.go-idea{transition:none}}

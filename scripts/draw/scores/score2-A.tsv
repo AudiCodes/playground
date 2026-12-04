@@ -1,0 +1,23 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+video	1 intro	0	0	0	2	1	2	5	Three boxes and arrows restate sentences; 14 nm not drawn
+video	1 example	0	0	0	2	1	2	5	Vertical box chain, no barrier thickness drawn
+video	2 intro	0	0	1	2	1	2	6	Boxes and arrows, superposition not shown as a shape
+video	2 example	0	0	1	2	1	2	6	Boxes and arrows restate the three steps
+video	3 intro	0	0	0	2	2	2	6	No drawing
+video	3 example	0	0	0	1	1	2	4	16 only as words; text tight in left box, orphan 1
+video	4 intro	0	0	0	2	2	2	6	No drawing
+video	4 example	0	0	0	2	1	2	5	1,000,000 and 1,000 as words in boxes, no lengths
+idea	1 intro	0	0	2	2	1	2	7	Boxes and arrows restate sentences
+idea	1 example	0	0	2	2	1	2	7	Three boxes, arrows; text only
+idea	2 intro	0	1	2	1	1	2	7	Two parallel rows; label and box text touch edges
+idea	2 example	0	1	2	1	1	2	7	Vertical box chain; text touches box edges, tiny in card
+idea	3 intro	0	0	2	2	1	2	7	Two boxes and arrow, no sizes
+idea	3 example	0	0	0	2	1	2	5	Million vs 1,000 as words in boxes
+interest	1 intro	0	0	2	2	1	2	7	Box chain with arrow labels, no money drawn
+interest	1 example	0	0	0	1	0	2	3	Dollar amounts as words; x3 struck by arrow; card text unreadable
+interest	2 intro	0	1	2	0	0	2	5	Loop; labels struck through by arrows; unreadable in card
+interest	2 example	0	0	0	0	1	2	3	Amounts in boxes not bars; +$110 labels struck by arrows
+interest	3 intro	0	0	2	2	1	2	7	Straight line and curve are words in boxes, not drawn
+interest	3 example	0	0	0	0	0	2	2	Labels struck, orphan Simple box, broken arrow, tiny in card
+interest	4 intro	0	0	2	2	1	2	7	Three boxes and arrows restate the text
+interest	4 example	0	0	0	0	1	2	3	Struck label, floating +$2.50, amounts as words

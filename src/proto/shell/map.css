@@ -1,0 +1,193 @@
+/* A main session's Map (MapPanel.tsx): one quiet column of text, the goal on top, where you are under it, then the outline */
+.p-board-head .p-map-btn{flex:none;height:28px;min-height:28px;padding:0 8px;gap:5px;font-weight:400;color:var(--faint);margin-inline-start:auto}
+.p-board-head .p-map-btn+.p-brief-btn{margin-inline-start:0}
+.p-board-head .p-map-btn:hover{color:var(--text)}
+.p-map-btn svg{width:15px;height:15px}
+@media (pointer:coarse){.p-board-head .p-map-btn{min-width:44px;min-height:44px;justify-content:center}}
+
+/* The type scale of the map page, from sizes the app already uses: 26 (a page's title), 18 (a line's title), 16 (the
+   chat's body: what you will learn), 14 (the app's body: why), 13 (kind and minutes). One step per level, so a line reads
+   title, then what it gives you, then why, without reading the words. */
+.p-map{--m-goal:26px;--m-title:18px;--m-body:16px;--m-why:14px;--m-meta:13px;--m-gutter:26px;
+  position:relative;isolation:isolate;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:28px;width:100%;max-width:760px;margin-inline:auto;padding:28px 32px 40px;font-size:var(--m-body);line-height:1.5;color:var(--text)}
+.p-map>*{flex:none}
+.p-map p{margin:0;text-wrap:pretty}
+.p-map-said{font-size:var(--m-why)}
+/* the goal, with what it is for and how much is left close under it; the lines start after the biggest gap */
+.p-map-head{display:flex;flex-direction:column;gap:8px}
+/* (a panel's own title bar rule, .p-pane header, would hold it to 40px, so a two-line goal ran into the lines) */
+.p-pane .p-map-head{height:auto;padding:0;align-items:stretch}
+.p-map-title{display:flex;align-items:flex-start;gap:8px}
+.p-map-title h2{flex:1;min-width:0}
+.p-map-copy{flex:none;margin-block-start:2px}
+.p-map-head h2{margin:0;font:600 var(--m-goal)/1.2 var(--sans);letter-spacing:-.015em}
+.p-map-goal{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:start;text-wrap:balance;cursor:text;border-radius:var(--r-sm)}
+.p-map-meta{font-size:var(--m-why);color:var(--muted);font-variant-numeric:tabular-nums}
+.p-map-draft{font-size:var(--m-why);color:var(--muted)}
+.p-map-edit{width:100%;height:34px;padding:0 8px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:none;color:var(--text);font:inherit;font-size:16px}
+.p-map-goal-edit{height:40px;font-weight:600}
+@media (pointer:fine){.p-map-goal-edit{font-size:20px}}
+.p-map-edit:focus-visible{outline:none;border-color:var(--text)}
+/* starting a project: the field says what it is for, so nothing is typed into an unnamed box */
+.p-map-start{display:flex;flex-direction:column;gap:6px;margin-block-start:28px}
+.p-map-start-what{display:flex;align-items:center;gap:6px;font-size:var(--m-why);font-weight:600;color:var(--text)}
+.p-map-start-what svg{width:16px;height:16px;color:var(--muted)}
+.p-map-start-keys{font-size:12px;color:var(--muted)}
+.p-map-edit::placeholder{color:var(--muted)}
+
+/* the outline: a heading's lines sit under it, indented; no cards, no numbers to keep in order */
+.p-map-list{display:flex;flex-direction:column;gap:20px;margin:0;padding:0;list-style:none;transition:opacity 200ms ease-out}
+.p-map-list .p-map-list{margin-block-start:16px;margin-inline-start:4px;padding-inline-start:14px;border-inline-start:1px solid var(--line)}
+.p-map-line{display:flex;flex-direction:column}
+.p-map-row{position:relative;display:grid;grid-template-columns:var(--m-gutter) minmax(0,1fr);align-items:start;border-radius:var(--r-sm)}
+/* where a line stands, by shape as well as colour: a ring (ahead), a ring in the accent (next), a filled dot (done).
+   The ring is the done mark: pressing it fills it, pressing again empties it. */
+.p-map-mark{position:relative;box-sizing:border-box;width:14px;height:14px;margin-block-start:5px;padding:0;border-radius:50%;border:1.5px solid var(--faint-ui);background:none;cursor:pointer;transition:background-color 150ms ease-out,border-color 150ms ease-out,scale 100ms ease-out}
+.p-map-mark::before{content:"";position:absolute;inset:-9px -6px}
+.p-map-mark:active{scale:.88}
+.p-map-mark:focus-visible{outline:2px solid var(--muted);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.p-map-mark:hover{border-color:var(--text)}}
+@media (pointer:coarse){.p-map-mark::before{inset:-15px -12px}}
+.p-map-line[data-next]>.p-map-row .p-map-mark{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in oklch,var(--accent) 24%,transparent)}
+.p-map-line[data-state=done]>.p-map-row .p-map-mark{background:var(--muted);border-color:var(--muted)}
+.p-map-line[data-heading]>.p-map-row{grid-template-columns:minmax(0,1fr)}
+.p-map-line[data-heading]>.p-map-row .p-map-mark{display:none}
+.p-map-main{min-width:0;display:flex;flex-direction:column;gap:6px}
+/* level one: the title, with its kind and minutes quiet at the end of the same row (they drop under a long title) */
+.p-map-top{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:2px;padding-inline-end:30px}
+.p-map-name{flex:1 1 60%;min-width:0;display:flex;align-items:flex-start;gap:6px}
+.p-map-name>.p-map-text{flex:0 1 auto}
+.p-map-text{flex:1 1 60%;min-width:0;display:block;padding:0;border:0;background:none;color:inherit;font:600 var(--m-title)/1.35 var(--sans);letter-spacing:-.005em;text-align:start;text-wrap:pretty;overflow-wrap:anywhere}
+button.p-map-text{position:relative;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.09em;text-underline-offset:.2em;transition:text-decoration-color 150ms ease-out}
+button.p-map-text::before{content:"";position:absolute;inset:-4px 0}
+@media (hover:hover) and (pointer:fine){button.p-map-text:hover{text-decoration-color:var(--faint)}}
+.p-map-kind{flex:none;display:inline-flex;align-items:baseline;gap:8px;font-size:var(--m-meta);color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.p-map-label{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.p-map-project{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.p-map-project svg{width:14px;height:14px}
+/* a project is a heading in the learner's words: it keeps a line's weight so it reads as theirs, not as a label */
+.p-map-line[data-project][data-heading]>.p-map-row .p-map-text{font-size:var(--m-title);color:var(--text)}
+/* level two: what you will learn */
+.p-map-learn{max-width:65ch;margin:0;padding:0 0 0 1.15em;list-style:disc;font-size:var(--m-body);line-height:1.5;overflow-wrap:anywhere}
+.p-map-learn li{padding-inline-start:2px}
+.p-map-learn li+li{margin-block-start:2px}
+.p-map-learn li::marker{color:var(--faint)}
+/* level three: why it is here */
+.p-map-note,.p-map-against,.p-map-verdict{font-size:var(--m-why);line-height:1.5;color:var(--muted);overflow-wrap:anywhere;max-width:65ch}
+.p-map-why{margin-inline-end:8px;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.p-map-against{color:var(--faint)}
+.p-map-rough{color:var(--faint)}
+/* a line further ahead than the next three: one quiet row with the same circle and its kind. The
+   first of them carries the one "Later" label, so they read as the rest of the plan. Its title opens it in one press, as
+   any line's does; the chevron after the title shows what it holds. */
+.p-map-line[data-folded]>.p-map-row .p-map-name{align-items:center}
+.p-map-line[data-folded]>.p-map-row .p-map-text{flex:0 1 auto;display:flex;align-items:center;font-size:var(--m-body);font-weight:400;line-height:1.5;color:var(--muted)}
+.p-map-later{margin:4px 0 10px;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+/* an opened line closes again from the chevron after its title */
+.p-map-fold{position:relative;flex:none;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:var(--r-sm);background:none;color:var(--faint);cursor:pointer;transition:color 150ms ease-out,background-color 150ms ease-out}
+.p-map-fold::before{content:"";position:absolute;inset:-6px -4px}
+.p-map-fold svg{width:14px;height:14px}
+.p-map-fold:focus-visible{outline:2px solid var(--muted);outline-offset:1px}
+@media (hover:hover) and (pointer:fine){.p-map-fold:hover{color:var(--text);background:var(--raise)}}
+.p-map-list:has(>.p-map-line[data-folded]){row-gap:20px}
+.p-map-line[data-folded]+.p-map-line[data-folded]{margin-block-start:-10px}
+/* a finished line steps back as a whole, so what is ahead carries the page */
+.p-map-line[data-state=done]>.p-map-row :is(.p-map-text,.p-map-learn){color:var(--muted)}
+.p-map-line[data-state=done]>.p-map-row .p-map-text{font-weight:500}
+.p-map-line[data-state=done]>.p-map-row .p-map-note{color:var(--faint)}
+.p-map-line[data-heading]>.p-map-row .p-map-text{font-size:var(--m-body);color:var(--muted)}
+.p-map :is(button.p-map-text,.p-map-goal):focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+
+/* The grip, in the margin beside a line: drag it to move the line. It runs the whole height of the line, so a hand that
+   lands anywhere down the margin of a tall line has it. It shows with the line's tools, is always there on touch, and
+   holds the touch for itself so a drag never scrolls the page. */
+.p-map-grip{position:absolute;inset-block:0;inset-inline-start:-26px;display:grid;place-items:start center;width:22px;min-height:32px;padding:8px 0 0;border:0;border-radius:var(--r-sm);background:none;color:var(--faint-ui);cursor:grab;touch-action:none;opacity:0;transition:opacity 150ms ease-out,color 150ms ease-out,background-color 150ms ease-out}
+.p-map-grip::before{content:"";position:absolute;inset:-4px -3px}
+.p-map-row:focus-within>.p-map-grip,.p-map-grip:focus-visible{opacity:1}
+@media (hover:hover) and (pointer:fine){.p-map-row:hover>.p-map-grip{opacity:1}.p-map-grip:hover{color:var(--text);background:var(--raise)}}
+@media (hover:none){.p-map-grip{opacity:1}}
+@media (pointer:coarse){.p-map-grip::before{inset:-6px -11px}}
+.p-map-line:is([data-folded],[data-heading])>.p-map-row .p-map-grip{inset-block:-4px;padding-block-start:8px}
+/* while a line is dragged its title alone is in the hand, the line stays where it was, dimmed, and a bar marks where it will land */
+.p-map-line[data-dragging]{opacity:.35}
+.p-map-ghost{position:absolute;z-index:3;inset:0 auto auto 0;box-sizing:border-box;max-width:calc(100% - 40px);padding:5px 12px;border-radius:var(--r-sm);background:var(--raise);box-shadow:0 0 0 1px var(--line),0 8px 24px rgb(0 0 0 / .28);font:600 var(--m-body)/1.5 var(--sans);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;will-change:transform}
+.p-map-line[data-dragging] .p-map-grip{opacity:1;color:var(--text);cursor:grabbing}
+.p-map[data-dragging]{user-select:none;-webkit-user-select:none;cursor:grabbing}
+.p-map[data-dragging] .p-map-row:not(:focus-within) :is(.p-map-tools,.p-map-grip){opacity:0}
+.p-map-dropbar{display:none;position:absolute;z-index:4;height:2px;border-radius:1px;background:var(--accent);pointer-events:none}
+.p-map-dropbar[data-same=true]{background:var(--line-strong)}
+
+/* A line's one tool, cut, at the end of its title row, after the kind and minutes. The row keeps a small place for it
+   there (so it never sits on the words beside it, and never wraps under them), and it shows while the pointer or the
+   keyboard is on the line. */
+.p-map-tools{position:absolute;inset-block-start:-2px;inset-inline-end:-4px;display:flex;opacity:0;transition:opacity 150ms ease-out}
+.p-map-row:focus-within .p-map-tools{opacity:1}
+@media (hover:hover) and (pointer:fine){.p-map-row:hover .p-map-tools{opacity:1}}
+@media (hover:none){.p-map-tools{opacity:1}}
+.p-map .p-icon-btn{position:relative;width:28px;height:28px;color:var(--muted)}
+.p-map-tools .p-icon-btn::before{content:"";position:absolute;inset:-6px -4px}
+.p-map .p-icon-btn svg{width:17px;height:17px}
+@media (pointer:coarse){.p-map .p-icon-btn{width:44px;height:44px}}
+.p-map .p-icon-btn:disabled{color:var(--faint-ui);cursor:default}
+/* the line just marked done says so in place, with Undo, until the map next changes */
+.p-map-ticked{display:flex;align-items:center;gap:8px;margin-block-start:6px;font-size:var(--m-why);line-height:1.5;color:var(--muted)}
+.p-map-undo{position:relative;height:24px;padding:0 8px;border-radius:var(--r-sm);font:inherit;font-weight:500;color:var(--text);background:var(--raise);cursor:pointer;transition:background-color 150ms ease-out,scale 100ms ease-out}
+.p-map-undo::before{content:"";position:absolute;inset:-8px -4px}
+.p-map-undo:active{scale:.97}
+.p-map-undo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.p-map-undo:hover{background:var(--line)}}
+@media (prefers-reduced-motion:reduce){.p-map-undo{transition:none}.p-map-undo:active{scale:1}}
+.p-map-acts{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:calc(var(--m-gutter) - 8px)}
+.p-map-add{height:34px;padding:0 10px 0 8px;gap:6px;border-color:transparent;font-size:var(--m-why);font-weight:500;color:var(--muted);transition:background-color 150ms ease-out,color 150ms ease-out}
+@media (hover:hover){.p-map-add:hover{background:var(--raise);color:var(--text)}}
+.p-map-add:active{scale:.97}
+.p-map-add svg{width:16px;height:16px}
+@media (pointer:coarse){.p-map-add{min-height:44px}}
+.p-map-cut{padding-block-start:12px;border-top:1px solid var(--line);font-size:var(--m-why);color:var(--faint)}
+.p-map-cut summary{display:flex;align-items:center;gap:6px;cursor:pointer;width:fit-content;min-height:32px;list-style:none}
+.p-map-cut summary::-webkit-details-marker{display:none}
+.p-map-cut summary svg{width:14px;height:14px;transition:rotate 150ms ease-out}
+.p-map-cut[open] summary svg{rotate:90deg}
+@media (prefers-reduced-motion:reduce){.p-map-cut summary svg{transition:none}}
+.p-map-cut ul{margin:4px 0 0;padding:0;list-style:none}
+.p-map-cut li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.p-map-cut s{min-width:0;overflow-wrap:anywhere}
+/* the tutor is rewriting the map: said in one line at the top, and the lines it is about to replace step back */
+/* (over the top padding, so nothing below moves when it comes and goes) */
+.p-map-busy{position:absolute;inset-block-start:6px;inset-inline:32px;margin:0;font-size:12px;line-height:16px;text-align:center;color:var(--muted)}
+.p-map[data-busy] .p-map-top-list{opacity:.55}
+@media (prefers-reduced-motion:reduce){.p-map-tools,.p-map-grip,.p-map-list,.p-map-mark,.p-map-fold,button.p-map-text{transition:none}.p-map-add:active,.p-map-mark:active{scale:1}}
+
+/* The planning chat beside the map reads at the same step up: 18 where a channel's chat is 16. */
+.p-board[data-map-page] :is(.p-msg-me,.p-msg-ai,.p-msg-ai :is(p,li,.astryx-markdown-paragraph)){font-size:18px;line-height:1.55}
+.p-board[data-map-page] .p-msg-ai :is(h1,h2,h3,h4,h5,h6){font-size:18px}
+
+/* A channel's title bar: the way back to its main session, and the headings of the map above its line */
+.p-seat{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;max-width:40%;flex:0 1 auto;white-space:nowrap;font-size:13px;color:var(--faint)}
+.p-seat::after{content:"/";flex:none}
+.p-seat-back{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:220px;height:28px;padding:0 6px;border-radius:var(--r-sm);color:var(--faint);text-decoration:none;transition:color 150ms ease-out,background-color 150ms ease-out}
+.p-seat-back:hover{color:var(--text);background:var(--raise)}
+.p-seat-back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.p-seat svg{flex:none;width:14px;height:14px}
+.p-seat-step{max-width:160px}
+.p-seat-step::before{content:"/";margin-inline-end:6px}
+.p-seat-done{display:inline-flex;align-items:center;gap:3px;color:var(--muted)}
+.p-seat-done::before{content:none}
+/* a line cut from the map, said in its own channel's bar */
+.p-seat-cut{flex:none;max-width:none;color:var(--muted)}
+@media (pointer:coarse){.p-seat-back{min-height:44px}}
+.p-seat-add{position:relative;flex:none;height:28px;padding:0 8px;font-size:13px;gap:4px}
+.p-seat-add::before{content:"";position:absolute;inset:-6px 0}
+.p-seat-map{font-weight:500;color:var(--muted)}
+.p-seat-back:hover .p-seat-map{color:var(--text)}
+.p-seat-of{min-width:0}
+.p-seat-project{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+/* a project channel's one line under its title bar: where this is and what it builds on */
+.p-project-strip{margin:0;padding:6px 16px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.4;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-project-strip strong{font-weight:500;color:var(--muted)}
+
+/* a project's small map, beside its chat: the same lines as on the whole map, under a smaller title */
+.p-map[data-mini] .p-map-head h2{font-size:calc(var(--m-goal) * .8)}
+/* a step's note says what done looks like, so its label reads "Done when" (the row is MapPanel's own, unchanged: only the label's words differ) */
+:is(.p-map[data-mini],.p-map-line[data-project] .p-map-list) .p-map-why{font-size:0;letter-spacing:0}
+:is(.p-map[data-mini],.p-map-line[data-project] .p-map-list) .p-map-why::before{content:'Done when';font:600 11px var(--sans);letter-spacing:.06em}

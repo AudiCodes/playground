@@ -1,0 +1,40 @@
+/* The Sketch panel: Excalidraw wearing the app's colours (its own CSS variables pointed at ours), inside the panel only. */
+.p-xd{container:xd/inline-size;position:relative;flex:1;min-width:0;min-height:0;isolation:isolate;background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.p-xd-stage{position:absolute;inset:0}
+.p-xd-wait,.p-xd-hint{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--faint);font-size:13px;pointer-events:none}
+.p-xd-said{position:absolute;inset-inline:12px;inset-block-end:120px;z-index:5;width:fit-content;max-width:calc(100% - 24px);margin:0 auto;padding:6px 10px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--pop);color:var(--text);font-size:12.5px;text-wrap:balance}
+.p-xd .excalidraw,.p-xd .excalidraw.theme--dark{
+  --ui-font:var(--sans);
+  --color-primary:var(--accent); --color-primary-darker:var(--accent); --color-primary-darkest:var(--accent); --color-primary-hover:var(--accent);
+  --color-primary-light:color-mix(in oklch,var(--accent) 24%,var(--side)); --color-primary-light-darker:color-mix(in oklch,var(--accent) 32%,var(--side));
+  --color-surface-primary-container:color-mix(in oklch,var(--accent) 24%,var(--side)); --color-on-primary-container:var(--text);
+  --color-brand-hover:var(--accent); --color-brand-active:var(--accent); --focus-highlight-color:var(--accent); --select-highlight-color:var(--accent); --link-color:var(--accent);
+  --island-bg-color:var(--side); --default-bg-color:var(--bg); --sidebar-bg-color:var(--side); --popup-bg-color:var(--pop); --popup-secondary-bg-color:var(--raise);
+  --input-bg-color:var(--bg); --input-border-color:var(--line-strong); --input-hover-bg-color:var(--raise); --input-label-color:var(--text);
+  --default-border-color:var(--line-strong); --sidebar-border-color:var(--line); --dialog-border-color:var(--line-strong);
+  --color-surface-high:var(--raise-2); --color-surface-mid:var(--raise); --color-surface-low:var(--raise); --color-surface-lowest:var(--side);
+  --color-on-surface:var(--text); --text-primary-color:var(--text); --popup-text-color:var(--text); --icon-fill-color:var(--muted); --keybinding-color:var(--faint);
+  --button-gray-1:var(--raise); --button-gray-2:var(--raise-2); --button-gray-3:var(--line-strong); --button-hover-bg:var(--raise);
+  --color-gray-100:var(--text); --color-muted:var(--muted); --color-disabled:var(--faint-ui);
+  --shadow-island:0 0 0 1px var(--line-strong); --border-radius-lg:12px; --border-radius-md:var(--r-sm);
+  background:none; color:var(--text);
+}
+/* What Excalidraw 0.18 has no prop to switch off, hidden here. Check these five when Excalidraw is upgraded.
+   1 .help-icon: the help button. 2 .HelpDialog__header: the links to its docs, blog and socials at the top of the shortcuts
+   dialog (the ? key still opens the list of shortcuts). 3 .library-menu-browse-button: "Browse libraries", which leads
+   to libraries.excalidraw.com. 4 .library-menu-dropdown-container: the library's own menu, for its Publish entry.
+   5 the library's empty "Excalidraw Library" section (its heading and the line under it). */
+.p-xd .excalidraw :is(.help-icon,.HelpDialog__header,.library-menu-browse-button,.library-menu-dropdown-container,.library-menu-items-container__header--excal){display:none}
+/* (the line under that heading carries its own inline display, so this one needs the weight) */
+.p-xd .excalidraw .library-menu-items-container__header--excal + div{display:none!important}
+/* our own tools, bottom right: highlighter (and its colours while it is in hand), sticky note, ask. Under 730px Excalidraw
+   moves its menu to a bar along the bottom, so they sit above that bar. */
+.p-xd-tools{position:absolute;z-index:4;inset-inline-end:16px;inset-block-end:16px;display:flex;align-items:center;gap:4px;padding:2px 4px;border-radius:var(--r-sm);background:var(--side);box-shadow:0 0 0 1px var(--line-strong)}
+.p-xd-tools .p-icon-btn{color:var(--muted)}
+.p-xd-tools .p-icon-btn[aria-pressed=true]{background:color-mix(in oklch,var(--accent) 24%,var(--side));color:var(--text)}
+.p-xd-tools .p-btn{white-space:nowrap}
+.p-xd-ink{width:18px;height:18px;padding:0;border:2px solid var(--side);border-radius:50%;outline:1px solid var(--line-strong);cursor:pointer}
+.p-xd-ink[aria-pressed=true]{outline:2px solid var(--text)}
+/* a narrow panel: the editor's tool row is a fixed width, so its buttons shrink to keep every tool on screen */
+@container xd (max-width:470px){.p-xd .excalidraw{--lg-button-size:1.75rem;--default-button-size:1.75rem}.p-xd .excalidraw .App-toolbar .Stack_horizontal{gap:0}}
+@container xd (max-width:730px){.p-xd-tools{inset-block-end:76px}}

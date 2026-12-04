@@ -1,0 +1,1 @@
+Local Convex at http://127.0.0.1:3210 (site/HTTP actions http://127.0.0.1:3211, VITE_CONVEX_URL in .env.local); a watcher already runs (CONVEX_AGENT_MODE=anonymous npx convex dev, pushes on save, log: scratchpad convex-dev.log); if it is down, start it with CONVEX_AGENT_MODE=anonymous npx convex dev (--once fails while the watcher holds port 3210).

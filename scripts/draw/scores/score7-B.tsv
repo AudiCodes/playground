@@ -1,0 +1,9 @@
+lesson	step	r1	r2	r3	r4	r5	r6	total	note
+quantum	1-intro	1	1	0	2	2	2	8	Number line; 7,000 nm not in step text, 14 nm only label
+quantum	1-example	2	2	2	2	2	2	12	Bars 1 unit vs 500 units, scaled
+quantum	2-intro	1	1	2	2	2	2	10	Bit vs qubit cell grid; partly labels
+quantum	2-example	0	1	2	2	2	2	9	Three numbered rows of sentences joined by arrows
+quantum	3-intro	2	2	2	2	2	2	12	1 dot vs 16 dots, matches text
+quantum	3-example	2	2	1	2	2	2	11	Bars 1 vs 16 to scale; million not drawn
+quantum	4-intro	0	0	0	2	2	2	6	No drawing
+quantum	4-example	2	2	2	2	2	2	12	Bars 1,000,000 vs 1,000 to scale

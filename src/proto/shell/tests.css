@@ -1,0 +1,97 @@
+/* A kept test (TestPage.tsx) and the Tests tab (TestsTab.tsx). A test page is a narrow column of text with one
+   question at a time; the tab is a table of records. Neither borrows the map's outline, circles or indents. */
+
+.t-page{flex:1;overflow-y:auto;padding:clamp(20px,5vw,48px) 20px 80px}
+.t-col{width:min(640px,100%);margin-inline:auto;display:flex;flex-direction:column;gap:18px}
+.t-leave{align-self:flex-start;margin-inline-start:-8px;color:var(--muted)}
+.t-head{display:flex;flex-direction:column;gap:6px}
+.t-label{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+.t-title{font:600 26px/1.2 var(--sans);letter-spacing:-.015em;text-wrap:balance}
+.t-score{font-variant-numeric:tabular-nums}
+.t-covers{color:var(--muted);font-size:14px;line-height:1.5;text-wrap:pretty}
+.t-size{font-size:15px}
+.t-rules{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:var(--r-sm);background:var(--raise);font-size:14px;line-height:1.5;text-wrap:pretty}
+.t-quiet{color:var(--muted);font-size:13px;line-height:1.5}
+.t-working{color:var(--muted);font-size:15px;padding:24px 0}
+.t-err{color:var(--text);font-size:13px;padding:8px 12px;border-inline-start:2px solid var(--line-strong)}
+.t-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px}
+.t-big{min-height:40px;padding-inline:18px;font-size:14px}
+
+.t-run-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.t-dots{display:flex;gap:6px;list-style:none;padding:0;margin:0}
+.t-dots li{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line-strong)}
+.t-dots li[data-done]{background:var(--muted);border-color:var(--muted)}
+.t-dots li[data-now]{border-color:var(--text)}
+.t-stem{font:500 19px/1.45 var(--sans);text-wrap:pretty}
+.t-opts{gap:8px}
+.t-letter{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-strong);font-size:12px;font-weight:600;color:var(--muted)}
+.p-ask-opt[aria-checked=true] .t-letter{background:var(--text);border-color:var(--text);color:var(--side)}
+.t-fact-label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.t-fact{width:min(360px,100%);min-height:40px;font-size:16px}
+.t-area{width:100%;min-height:110px;font-size:16px;line-height:1.5;resize:vertical}
+
+.t-h2{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:8px}
+.t-lessons{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.t-lessons-head{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.t-lessons-head .t-h2{margin-bottom:0}
+.t-lesson-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;width:100%}
+.t-lesson{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:none;color:var(--text);font:inherit;font-size:14px;text-align:start;cursor:pointer;transition:background-color 150ms ease-out}
+.t-lesson svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.t-lesson-name{flex:1;min-width:0}
+.t-meta{color:var(--muted);font-size:12px}
+@media (hover:hover){.t-lesson:hover{background:var(--raise)}}
+.t-lesson:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+.t-answers ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.t-ans{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
+.t-stem-sm{font-size:15px;font-weight:500;line-height:1.45;display:flex;gap:10px}
+.t-n{flex:none;width:18px;color:var(--muted);font-variant-numeric:tabular-nums}
+.t-ans-grid{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0 0 0 28px;font-size:14px;line-height:1.5}
+.t-ans-grid>div{display:contents}
+.t-ans-grid dt{color:var(--muted)}
+.t-ans-grid dd{margin:0;text-wrap:pretty}
+.t-from{margin-inline-start:28px;color:var(--muted);font-size:12px;line-height:1.5}
+.t-ans-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-inline-start:28px}
+.t-verdict{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong)}
+.t-verdict[data-res=right]{background:var(--text);color:var(--side);border-color:var(--text)}
+.t-idea{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.t-disagree{display:inline-flex;gap:4px;margin-inline-start:auto}
+
+/* the idea's mark: one hue, the shape says the state (research/round6/03-idea-states.md) */
+.t-mark{flex:none;color:var(--accent)}
+.t-mark[data-mark=not-yet]{color:color-mix(in oklab,var(--text) 45%,transparent)}
+
+/* the Tests tab beside the map */
+.t-tabbed{display:flex;flex-direction:column;height:100%;min-height:0}
+.t-tabs{display:flex;gap:2px;padding:8px 12px 0;border-bottom:1px solid var(--line)}
+.t-tabs button{position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 10px 8px;border:none;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:color 150ms ease-out}
+.t-tabs button[aria-selected=true]{color:var(--text)}
+.t-tabs button[aria-selected=true]::after{content:'';position:absolute;inset:auto 8px -1px;height:2px;border-radius:2px;background:var(--text)}
+.t-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+@media (hover:hover){.t-tabs button:hover{color:var(--text)}}
+.t-tab-n{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.t-tab-body{flex:1;min-height:0;overflow-y:auto}
+
+.t-list-page{display:flex;flex-direction:column;gap:16px;padding:20px 0 40px}
+/* (flush with the tabs above it, which already sit in the pane's own margin) */
+.t-list-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* (it sits in a pane, whose own header rule would hold it to one 40px row and lay the button over the table) */
+.t-list-page>.t-list-head{height:auto;padding:0}
+.t-list-title{font:600 18px/1.3 var(--sans)}
+.t-make{flex:none}
+.t-note{font-size:13px;line-height:1.5;padding:8px 12px;border-radius:var(--r-sm);background:var(--raise)}
+.t-empty{color:var(--muted);font-size:14px;padding:24px 0}
+.t-table{width:100%;border-collapse:collapse;font-size:14px}
+.t-table th{text-align:start;font-size:12px;font-weight:500;color:var(--muted);padding:0 10px 8px;border-bottom:1px solid var(--line)}
+.t-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.t-table tbody tr{cursor:pointer;transition:background-color 150ms ease-out}
+@media (hover:hover){.t-table tbody tr:hover{background:var(--raise)}}
+.t-table th:first-child,.t-table td:first-child{padding-inline-start:0}
+.t-table th:last-child,.t-table td:last-child{padding-inline-end:0}
+/* (a narrow pane: the score wraps rather than push the table past the tabs) */
+.t-table td:nth-child(3){white-space:normal}
+.t-date{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.t-num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.t-row-open{border:none;background:none;padding:0;color:var(--text);font:inherit;text-align:start;cursor:pointer;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.t-row-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.t-tabs button,.t-table tbody tr,.t-lesson{transition:none}}

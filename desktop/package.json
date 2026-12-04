@@ -1,0 +1,17 @@
+{
+  "name": "playground-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop window for the local Playground. A thin shell: it starts the local services and loads the dev server from this repo.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "icon": "electron scripts/make-icon.js && sh scripts/icns.sh",
+    "app": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0"
+  }
+}
